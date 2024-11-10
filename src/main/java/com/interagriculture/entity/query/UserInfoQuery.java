@@ -7,6 +7,7 @@ import java.io.Serializable;
  */
 public class UserInfoQuery implements Serializable {
     private static final long serialVersionUID = -44478778920504655L;
+    private Integer id;
     /**
      * 用户id，学生填学号
      */
@@ -42,6 +43,14 @@ public class UserInfoQuery implements Serializable {
     private Integer pageNum = 0;
     private Integer pageSize = 5;
     private String orderBy = "id desc";
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
 
     public Integer getPageNum() {
         return pageNum;

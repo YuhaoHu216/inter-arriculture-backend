@@ -1,8 +1,11 @@
 package com.interagriculture.service;
 
 import com.interagriculture.entity.Competition;
+import com.interagriculture.entity.query.CompetitionQuery;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+
+import java.util.List;
 
 /**
  * (Competition)表服务接口
@@ -52,5 +55,12 @@ public interface CompetitionService {
      * @return 是否成功
      */
     boolean deleteById(Integer id);
+
+    /**
+     * 查询竞赛信息
+     * @param competitionQuery
+     * @return
+     */
+    List<Competition> findCompetitionInfo(CompetitionQuery competitionQuery);
 
 }

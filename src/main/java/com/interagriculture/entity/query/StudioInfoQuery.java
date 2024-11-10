@@ -24,7 +24,7 @@ public class StudioInfoQuery implements Serializable {
 
     private Integer pageNum;
     private Integer pageSize;
-    private Integer orderBy;
+    private String orderBy;
 
     public Integer getPageNum() {
         return pageNum;
@@ -42,11 +42,11 @@ public class StudioInfoQuery implements Serializable {
         this.pageSize = pageSize;
     }
 
-    public Integer getOrderBy() {
+    public String getOrderBy() {
         return orderBy;
     }
 
-    public void setOrderBy(Integer orderBy) {
+    public void setOrderBy(String orderBy) {
         this.orderBy = orderBy;
     }
 

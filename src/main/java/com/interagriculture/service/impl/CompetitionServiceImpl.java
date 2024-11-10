@@ -1,14 +1,18 @@
 package com.interagriculture.service.impl;
 
+import com.github.pagehelper.PageHelper;
 import com.interagriculture.entity.Competition;
+import com.interagriculture.entity.query.CompetitionQuery;
 import com.interagriculture.mapper.CompetitionMapper;
 import com.interagriculture.service.CompetitionService;
+import com.interagriculture.utils.StringTools;
 import org.springframework.stereotype.Service;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 
 import javax.annotation.Resource;
+import java.util.List;
 
 /**
  * (Competition)表服务实现类
@@ -78,5 +82,26 @@ public class CompetitionServiceImpl implements CompetitionService {
     @Override
     public boolean deleteById(Integer id) {
         return this.competitionMapper.deleteById(id) > 0;
+    }
+
+    /**
+     * 查询竞赛信息
+     * @param competitionQuery
+     * @return
+     */
+    @Override
+    public List<Competition> findCompetitionInfo(CompetitionQuery competitionQuery) {
+        if(competitionQuery == null){
+            List<Competition> competitions = competitionMapper.selectByPage(competitionQuery);
+            return competitions;
+        }
+        if(competitionQuery.getPageNum()!=null && competitionQuery.getPageSize()!=null){
+            PageHelper.startPage(competitionQuery.getPageNum(),competitionQuery.getPageSize());
+        }
+        if(!StringTools.isEmpty(competitionQuery.getOrderBy())){
+            PageHelper.orderBy(competitionQuery.getOrderBy());
+        }
+        List<Competition> competitions = competitionMapper.selectByPage(competitionQuery);
+        return competitions;
     }
 }

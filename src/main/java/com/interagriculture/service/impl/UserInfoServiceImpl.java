@@ -7,6 +7,7 @@ import com.interagriculture.mapper.UserInfoMapper;
 import com.interagriculture.entity.query.UserInfoQuery;
 import com.interagriculture.service.UserInfoService;
 import com.interagriculture.utils.UploadFileUtil;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -33,8 +34,8 @@ public class UserInfoServiceImpl implements UserInfoService {
 
     @Override
     public PageResult selectByPage(UserInfoQuery userInfoQuery) {
+        UserInfo userInfo = new UserInfo();
         if(userInfoQuery!=null&&userInfoQuery.getPageNum()!=null && userInfoQuery.getPageSize()!=null){
-
             PageHelper.startPage(userInfoQuery.getPageNum(),userInfoQuery.getPageSize());
         }
         //默认排序  id desc
@@ -44,8 +45,15 @@ public class UserInfoServiceImpl implements UserInfoService {
         }else {
             PageHelper.orderBy("id desc");
         }
+        if(userInfoQuery!=null){
+            BeanUtils.copyProperties(userInfoQuery,userInfo);
+        }
         List<UserInfo> userInfoList = userInfoMapper.selectByPage(userInfoQuery);
-        long count = userInfoMapper.count(new UserInfo());
+
+        long count = userInfoMapper.count(userInfo);
+        for(UserInfo userInf:userInfoList){
+            userInf.setStudentId(null);
+        }
         return new PageResult(count,userInfoList);
     }
 

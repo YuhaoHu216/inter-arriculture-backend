@@ -72,6 +72,24 @@ idcompetition_nameachievementparticipantattend_timepicture
             </if>
         </where>
     </select>
+    <select id="selectByPage" resultType="com.interagriculture.entity.Competition"
+            parameterType="com.interagriculture.entity.query.CompetitionQuery">
+        select id,competition_name,achievement,participant,attend_time,picture from competition
+        <where>
+            <if test="id != null">
+                and id = #{id}
+            </if>
+            <if test="competitionName != null and competitionName != ''">
+                and competition_name like concat('%',#{competitionName},'%')
+            </if>
+            <if test="achievement != null and achievement != ''">
+                and achievement like concat('%',#{achievement},'%')
+            </if>
+            <if test="participant != null and participant != ''">
+                and participant like concat('%',#{participant},'%')
+           </if>
+        </where>
+    </select>
 
     <!--新增所有列-->
     <insert id="insert" keyProperty="id" useGeneratedKeys="true">

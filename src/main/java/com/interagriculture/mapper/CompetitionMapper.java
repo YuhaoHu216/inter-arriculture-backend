@@ -1,6 +1,7 @@
 package com.interagriculture.mapper;
 
 import com.interagriculture.entity.Competition;
+import com.interagriculture.entity.query.CompetitionQuery;
 import org.apache.ibatis.annotations.Param;
 import org.springframework.data.domain.Pageable;
 import java.util.List;
@@ -78,6 +79,8 @@ public interface CompetitionMapper {
      * @return 影响行数
      */
     int deleteById(Integer id);
+
+    List<Competition> selectByPage(CompetitionQuery competitionQuery);
 
 }
 

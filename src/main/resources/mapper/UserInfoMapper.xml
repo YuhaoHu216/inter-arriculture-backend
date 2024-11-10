@@ -88,11 +88,11 @@ student_id,name,specialty,email,qq,picture,blog,direction
     </select>
     <select id="selectByPage" resultType="com.interagriculture.entity.UserInfo"
             parameterType="com.interagriculture.entity.query.UserInfoQuery">
-        select id,name,specialty,email,qq,picture,blog,direction
+        select id,student_id,name,specialty,email,qq,picture,blog,direction
         from user_info
         <where>
             <if test="id!=null">and id=#{id}</if>
-            <if test="userId!=null and userId!=''">and student_id = #{studentId}</if>
+            <if test="studentId!=null and studentId!=''">and student_id = #{studentId}</if>
             <if test="name !=null and name!=''">and name like concat('%',#{name},'%')</if>
             <if test="specialty !=null and specialty!=''">and specialty like concat('%',#{specialty},'%')</if>
             <if test="email !=null and email!=''">and email like concat('%',#{email},'%')</if>
