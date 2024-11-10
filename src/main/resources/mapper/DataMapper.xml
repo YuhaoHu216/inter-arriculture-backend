@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.interagriculture.mapper.DataMapper">
+
+    <resultMap type="com.interagriculture.entity.Data" id="DataMap">
+        <result property="dataId" column="data_id" jdbcType="INTEGER"/>
+        <result property="dataName" column="data_name" jdbcType="VARCHAR"/>
+        <result property="outsideChain" column="outside_chain" jdbcType="VARCHAR"/>
+        <result property="dataInfo" column="data_info" jdbcType="VARCHAR"/>
+        <result property="type" column="type" jdbcType="INTEGER"/>
+    </resultMap>
+
+    <!--查询单个-->
+    <select id="queryById" resultMap="DataMap">
+        select
+data_iddata_nameoutside_chaindata_infotype
+        from data
+        where data_id = #{dataId}
+    </select>
+
+    <!--查询指定行数据-->
+    <select id="queryAllByLimit" resultMap="DataMap">
+        select
+data_iddata_nameoutside_chaindata_infotype
+        from data
+        <where>
+            <if test="dataId != null">
+                and data_id = #{dataId}
+            </if>
+            <if test="dataName != null and dataName != ''">
+                and data_name = #{dataName}
+            </if>
+            <if test="outsideChain != null and outsideChain != ''">
+                and outside_chain = #{outsideChain}
+            </if>
+            <if test="dataInfo != null and dataInfo != ''">
+                and data_info = #{dataInfo}
+            </if>
+            <if test="type != null">
+                and type = #{type}
+            </if>
+        </where>
+        limit #{pageable.offset}, #{pageable.pageSize}
+    </select>
+
+    <!--统计总行数-->
+    <select id="count" resultType="java.lang.Long">
+        select count(1)
+        from data
+        <where>
+            <if test="dataId != null">
+                and data_id = #{dataId}
+            </if>
+            <if test="dataName != null and dataName != ''">
+                and data_name = #{dataName}
+            </if>
+            <if test="outsideChain != null and outsideChain != ''">
+                and outside_chain = #{outsideChain}
+            </if>
+            <if test="dataInfo != null and dataInfo != ''">
+                and data_info = #{dataInfo}
+            </if>
+            <if test="type != null">
+                and type = #{type}
+            </if>
+        </where>
+    </select>
+
+    <!--新增所有列-->
+    <insert id="insert" keyProperty="dataId" useGeneratedKeys="true">
+        insert into data(data_nameoutside_chaindata_infotype)
+        values (#{dataName}#{outsideChain}#{dataInfo}#{type})
+    </insert>
+
+    <insert id="insertBatch" keyProperty="dataId" useGeneratedKeys="true">
+        insert into data(data_nameoutside_chaindata_infotype)
+        values
+        <foreach collection="entities" item="entity" separator=",">
+        (#{entity.dataName}#{entity.outsideChain}#{entity.dataInfo}#{entity.type})
+        </foreach>
+    </insert>
+
+    <insert id="insertOrUpdateBatch" keyProperty="dataId" useGeneratedKeys="true">
+        insert into data(data_nameoutside_chaindata_infotype)
+        values
+        <foreach collection="entities" item="entity" separator=",">
+            (#{entity.dataName}#{entity.outsideChain}#{entity.dataInfo}#{entity.type})
+        </foreach>
+        on duplicate key update
+data_name = values(data_name)outside_chain = values(outside_chain)data_info = values(data_info)type = values(type)
+    </insert>
+
+    <!--通过主键修改数据-->
+    <update id="update">
+        update data
+        <set>
+            <if test="dataName != null and dataName != ''">
+                data_name = #{dataName},
+            </if>
+            <if test="outsideChain != null and outsideChain != ''">
+                outside_chain = #{outsideChain},
+            </if>
+            <if test="dataInfo != null and dataInfo != ''">
+                data_info = #{dataInfo},
+            </if>
+            <if test="type != null">
+                type = #{type},
+            </if>
+        </set>
+        where data_id = #{dataId}
+    </update>
+
+    <!--通过主键删除-->
+    <delete id="deleteById">
+        delete from data where data_id = #{dataId}
+    </delete>
+
+</mapper>
+

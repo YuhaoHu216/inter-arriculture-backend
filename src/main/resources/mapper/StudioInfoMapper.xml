@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.interagriculture.mapper.StudioInfoMapper">
+
+    <resultMap type="com.interagriculture.entity.StudioInfo" id="StudioInfoMap">
+        <result property="id" column="id" jdbcType="INTEGER"/>
+        <result property="briefIntroduction" column="brief_introduction" jdbcType="VARCHAR"/>
+        <result property="picture" column="picture" jdbcType="VARCHAR"/>
+        <result property="address" column="address" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <!--查询单个-->
+    <select id="queryById" resultMap="StudioInfoMap">
+        select
+idbrief_introductionpictureaddress
+        from studio_info
+        where id = #{id}
+    </select>
+
+    <!--查询指定行数据-->
+    <select id="queryAllByLimit" resultMap="StudioInfoMap">
+        select
+idbrief_introductionpictureaddress
+        from studio_info
+        <where>
+            <if test="id != null">
+                and id = #{id}
+            </if>
+            <if test="briefIntroduction != null and briefIntroduction != ''">
+                and brief_introduction = #{briefIntroduction}
+            </if>
+            <if test="picture != null and picture != ''">
+                and picture = #{picture}
+            </if>
+            <if test="address != null and address != ''">
+                and address = #{address}
+            </if>
+        </where>
+        limit #{pageable.offset}, #{pageable.pageSize}
+    </select>
+
+    <!--统计总行数-->
+    <select id="count" resultType="java.lang.Long">
+        select count(1)
+        from studio_info
+        <where>
+            <if test="id != null">
+                and id = #{id}
+            </if>
+            <if test="briefIntroduction != null and briefIntroduction != ''">
+                and brief_introduction = #{briefIntroduction}
+            </if>
+            <if test="picture != null and picture != ''">
+                and picture = #{picture}
+            </if>
+            <if test="address != null and address != ''">
+                and address = #{address}
+            </if>
+        </where>
+    </select>
+
+    <!--新增所有列-->
+    <insert id="insert" keyProperty="id" useGeneratedKeys="true">
+        insert into studio_info(brief_introductionpictureaddress)
+        values (#{briefIntroduction}#{picture}#{address})
+    </insert>
+
+    <insert id="insertBatch" keyProperty="id" useGeneratedKeys="true">
+        insert into studio_info(brief_introductionpictureaddress)
+        values
+        <foreach collection="entities" item="entity" separator=",">
+        (#{entity.briefIntroduction}#{entity.picture}#{entity.address})
+        </foreach>
+    </insert>
+
+    <insert id="insertOrUpdateBatch" keyProperty="id" useGeneratedKeys="true">
+        insert into studio_info(brief_introductionpictureaddress)
+        values
+        <foreach collection="entities" item="entity" separator=",">
+            (#{entity.briefIntroduction}#{entity.picture}#{entity.address})
+        </foreach>
+        on duplicate key update
+brief_introduction = values(brief_introduction)picture = values(picture)address = values(address)
+    </insert>
+
+    <!--通过主键修改数据-->
+    <update id="update">
+        update studio_info
+        <set>
+            <if test="briefIntroduction != null and briefIntroduction != ''">
+                brief_introduction = #{briefIntroduction},
+            </if>
+            <if test="picture != null and picture != ''">
+                picture = #{picture},
+            </if>
+            <if test="address != null and address != ''">
+                address = #{address},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <!--通过主键删除-->
+    <delete id="deleteById">
+        delete from studio_info where id = #{id}
+    </delete>
+
+</mapper>
+

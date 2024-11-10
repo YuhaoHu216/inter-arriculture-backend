@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.interagriculture.mapper.AchievementMapper">
+
+    <resultMap type="com.interagriculture.entity.Achievement" id="AchievementMap">
+        <result property="userId" column="user_id" jdbcType="INTEGER"/>
+        <result property="achievementName" column="achievement_name" jdbcType="VARCHAR"/>
+        <result property="impactFactor" column="impact_factor" jdbcType="VARCHAR"/>
+        <result property="type" column="type" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <!--查询单个-->
+    <select id="queryById" resultMap="AchievementMap">
+        select
+user_id,achievement_name,impact_factor,type
+        from achievement
+        where user_id = #{userId}
+    </select>
+
+    <!--查询指定行数据-->
+    <select id="queryAllByLimit" resultMap="AchievementMap">
+        select
+user_id,achievement_name,impact_factor,type
+        from achievement
+        <where>
+            <if test="userId != null">
+                and user_id = #{userId}
+            </if>
+            <if test="achievementName != null and achievementName != ''">
+                and achievement_name = #{achievementName}
+            </if>
+            <if test="impactFactor != null and impactFactor != ''">
+                and impact_factor = #{impactFactor}
+            </if>
+            <if test="type != null and type != ''">
+                and type = #{type}
+            </if>
+        </where>
+        limit #{pageable.offset}, #{pageable.pageSize}
+    </select>
+
+    <!--统计总行数-->
+    <select id="count" resultType="java.lang.Long">
+        select count(1)
+        from achievement
+        <where>
+            <if test="userId != null">
+                and user_id = #{userId}
+            </if>
+            <if test="achievementName != null and achievementName != ''">
+                and achievement_name = #{achievementName}
+            </if>
+            <if test="impactFactor != null and impactFactor != ''">
+                and impact_factor = #{impactFactor}
+            </if>
+            <if test="type != null and type != ''">
+                and type = #{type}
+            </if>
+        </where>
+    </select>
+    <select id="selectByPage" resultType="com.interagriculture.entity.Achievement"
+            parameterType="com.interagriculture.entity.query.AchievementQuery">
+        select id,user_id,achievement_name,impact_factor,type
+        from achievement
+        <where>
+            <if test="achievementName != null and achievementName != ''">
+                and achievement_name like concat('%',#{achievementName},'%')
+            </if>
+            <if test="impactFactor != null and impactFactor != ''">
+                and impact_factor like concat('%',#{impactFactor},'%')
+            </if>
+            <if test="type != null and type != ''">
+                and type like concat('%',#{type},'%')
+            </if>
+            <if test="userId!=null">user_id=#{userId}</if>
+        </where>
+    </select>
+
+    <!--新增所有列-->
+    <insert id="insert" keyProperty="userId" useGeneratedKeys="true">
+        insert into achievement(achievement_name,impact_factor,type)
+        values (#{achievementName}#{impactFactor}#{type})
+    </insert>
+
+    <insert id="insertBatch" keyProperty="userId" useGeneratedKeys="true">
+        insert into achievement(achievement_name,impact_factor,type)
+        values
+        <foreach collection="entities" item="entity" separator=",">
+        (#{entity.achievementName}#{entity.impactFactor}#{entity.type})
+        </foreach>
+    </insert>
+
+    <insert id="insertOrUpdateBatch" keyProperty="userId" useGeneratedKeys="true">
+        insert into achievement(achievement_name,impact_factor,type)
+        values
+        <foreach collection="entities" item="entity" separator=",">
+            (#{entity.achievementName}#{entity.impactFactor}#{entity.type})
+        </foreach>
+        on duplicate key update
+achievement_name = values(achievement_name)impact_factor = values(impact_factor)type = values(type)
+    </insert>
+
+    <!--通过主键修改数据-->
+    <update id="update">
+        update achievement
+        <set>
+            <if test="achievementName != null and achievementName != ''">
+                achievement_name = #{achievementName},
+            </if>
+            <if test="impactFactor != null and impactFactor != ''">
+                impact_factor = #{impactFactor},
+            </if>
+            <if test="type != null and type != ''">
+                type = #{type},
+            </if>
+        </set>
+        where user_id = #{userId}
+    </update>
+
+    <!--通过主键删除-->
+    <delete id="deleteById">
+        delete from achievement where user_id = #{userId}
+    </delete>
+
+</mapper>
+
