@@ -1,6 +1,9 @@
 package com.interagriculture.service.impl;
 
+import com.github.pagehelper.PageHelper;
+import com.interagriculture.common.PageResult;
 import com.interagriculture.entity.Data;
+import com.interagriculture.entity.query.DataQuery;
 import com.interagriculture.mapper.DataMapper;
 import com.interagriculture.service.DataService;
 import org.springframework.stereotype.Service;
@@ -9,6 +12,7 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 
 import javax.annotation.Resource;
+import java.util.List;
 
 /**
  * (Data)表服务实现类
@@ -32,17 +36,9 @@ public class DataServiceImpl implements DataService {
         return this.dataMapper.queryById(dataId);
     }
 
-    /**
-     * 分页查询
-     *
-     * @param data 筛选条件
-     * @param pageRequest      分页对象
-     * @return 查询结果
-     */
     @Override
     public Page<Data> queryByPage(Data data, PageRequest pageRequest) {
-        long total = this.dataMapper.count(data);
-        return new PageImpl<>(this.dataMapper.queryAllByLimit(data, pageRequest), pageRequest, total);
+        return null;
     }
 
     /**
@@ -78,5 +74,23 @@ public class DataServiceImpl implements DataService {
     @Override
     public boolean deleteById(Integer dataId) {
         return this.dataMapper.deleteById(dataId) > 0;
+    }
+
+    /**
+     * 分页查询
+     * @param dataQuery
+     * @return
+     */
+    @Override
+    public PageResult findByPage(DataQuery dataQuery) {
+        if(dataQuery!=null && dataQuery.getPageNum()!=null && dataQuery.getPageSize()!=null){
+            PageHelper.startPage(dataQuery.getPageNum(),dataQuery.getPageSize());
+        }
+        if(dataQuery!=null && dataQuery.getOrderBy()!=null){
+            PageHelper.orderBy(dataQuery.getOrderBy());
+        }
+        long count = dataMapper.count(dataQuery);
+        List<Data> dataList = dataMapper.selectByPage(dataQuery);
+        return new PageResult(count,dataList);
     }
 }

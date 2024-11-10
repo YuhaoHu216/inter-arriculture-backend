@@ -1,6 +1,7 @@
 package com.interagriculture.mapper;
 
 import com.interagriculture.entity.Project;
+import com.interagriculture.entity.query.ProjectQuery;
 import org.apache.ibatis.annotations.Param;
 import org.springframework.data.domain.Pageable;
 import java.util.List;
@@ -33,10 +34,10 @@ public interface ProjectMapper {
     /**
      * 统计总行数
      *
-     * @param project 查询条件
+     * @param projectQuery 查询条件
      * @return 总行数
      */
-    long count(Project project);
+    long count(ProjectQuery projectQuery);
 
     /**
      * 新增数据
@@ -79,5 +80,11 @@ public interface ProjectMapper {
      */
     int deleteById(Integer projectId);
 
+    /**
+     * 分页查询
+     * @param projectQuery
+     * @return
+     */
+    List<Project> selectByPage(ProjectQuery projectQuery);
 }
 

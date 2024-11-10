@@ -1,5 +1,6 @@
 package com.interagriculture.service;
 
+import com.interagriculture.common.PageResult;
 import com.interagriculture.entity.Competition;
 import com.interagriculture.entity.query.CompetitionQuery;
 import org.springframework.data.domain.Page;
@@ -23,14 +24,6 @@ public interface CompetitionService {
      */
     Competition queryById(Integer id);
 
-    /**
-     * 分页查询
-     *
-     * @param competition 筛选条件
-     * @param pageRequest      分页对象
-     * @return 查询结果
-     */
-    Page<Competition> queryByPage(Competition competition, PageRequest pageRequest);
 
     /**
      * 新增数据
@@ -61,6 +54,6 @@ public interface CompetitionService {
      * @param competitionQuery
      * @return
      */
-    List<Competition> findCompetitionInfo(CompetitionQuery competitionQuery);
+    PageResult findCompetitionInfo(CompetitionQuery competitionQuery);
 
 }

@@ -86,10 +86,9 @@ public class AchievementServiceImpl implements AchievementService {
             PageHelper.startPage(achievementQuery.getPageNum(),achievementQuery.getPageSize());
         }
         if(achievementQuery!=null && achievementQuery.getOrderBy()!=null){
-
             PageHelper.orderBy(achievementQuery.getOrderBy());
         }else {
-
+            //默认根据id倒序排列
             PageHelper.orderBy("id desc");
         }
         List<Achievement> achievementList =achievementMapper.selectByPage(achievementQuery);

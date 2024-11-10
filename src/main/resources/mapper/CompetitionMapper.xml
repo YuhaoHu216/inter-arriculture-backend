@@ -56,19 +56,16 @@ idcompetition_nameachievementparticipantattend_timepicture
                 and id = #{id}
             </if>
             <if test="competitionName != null and competitionName != ''">
-                and competition_name = #{competitionName}
+                and competition_name like concat('%',#{competitionName},'%')
             </if>
             <if test="achievement != null and achievement != ''">
-                and achievement = #{achievement}
+                and achievement like concat('%',#{achievement},'%')
             </if>
             <if test="participant != null and participant != ''">
-                and participant = #{participant}
+                and participant like concat('%',#{participant},'%')
             </if>
             <if test="attendTime != null and attendTime != ''">
                 and attend_time = #{attendTime}
-            </if>
-            <if test="picture != null and picture != ''">
-                and picture = #{picture}
             </if>
         </where>
     </select>

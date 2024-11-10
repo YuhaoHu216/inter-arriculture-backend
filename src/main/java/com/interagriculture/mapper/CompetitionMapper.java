@@ -34,10 +34,10 @@ public interface CompetitionMapper {
     /**
      * 统计总行数
      *
-     * @param competition 查询条件
+     * @param competitionQuery 查询条件
      * @return 总行数
      */
-    long count(Competition competition);
+    long count(CompetitionQuery competitionQuery);
 
     /**
      * 新增数据

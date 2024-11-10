@@ -1,6 +1,9 @@
 package com.interagriculture.service.impl;
 
+import com.github.pagehelper.PageHelper;
+import com.interagriculture.common.PageResult;
 import com.interagriculture.entity.Project;
+import com.interagriculture.entity.query.ProjectQuery;
 import com.interagriculture.mapper.ProjectMapper;
 import com.interagriculture.service.ProjectService;
 import org.springframework.stereotype.Service;
@@ -9,6 +12,7 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 
 import javax.annotation.Resource;
+import java.util.List;
 
 /**
  * (Project)表服务实现类
@@ -32,18 +36,6 @@ public class ProjectServiceImpl implements ProjectService {
         return this.projectMapper.queryById(projectId);
     }
 
-    /**
-     * 分页查询
-     *
-     * @param project 筛选条件
-     * @param pageRequest      分页对象
-     * @return 查询结果
-     */
-    @Override
-    public Page<Project> queryByPage(Project project, PageRequest pageRequest) {
-        long total = this.projectMapper.count(project);
-        return new PageImpl<>(this.projectMapper.queryAllByLimit(project, pageRequest), pageRequest, total);
-    }
 
     /**
      * 新增数据
@@ -78,5 +70,23 @@ public class ProjectServiceImpl implements ProjectService {
     @Override
     public boolean deleteById(Integer projectId) {
         return this.projectMapper.deleteById(projectId) > 0;
+    }
+
+    /**
+     * 分页查询
+     * @param projectQuery
+     * @return
+     */
+    @Override
+    public PageResult findByPage(ProjectQuery projectQuery) {
+        if(projectQuery!=null && projectQuery.getPageNum()!=null && projectQuery.getPageSize()!=null){
+            PageHelper.startPage(projectQuery.getPageNum(),projectQuery.getPageSize());
+        }
+        if(projectQuery!=null && projectQuery.getOrderBy()!=null){
+            PageHelper.orderBy(projectQuery.getOrderBy());
+        }
+        long count = projectMapper.count(projectQuery);
+        List<Project> projectList = projectMapper.selectByPage(projectQuery);
+        return new PageResult(count,projectList);
     }
 }

@@ -1,5 +1,6 @@
 package com.interagriculture.controller;
 
+import com.interagriculture.common.PageResult;
 import com.interagriculture.common.Result;
 import com.interagriculture.entity.Competition;
 import com.interagriculture.entity.query.CompetitionQuery;
@@ -29,9 +30,9 @@ public class CompetitionController {
     private CompetitionService competitionService;
 
     @GetMapping("/getCompetition")
-    public Result<List<Competition>> getCompetition(@RequestBody(required = false) CompetitionQuery competitionQuery) {
-        List<Competition> competitions = competitionService.findCompetitionInfo(competitionQuery);
-        return Result.ok(competitions);
+    public Result<PageResult> getCompetition(@RequestBody(required = false) CompetitionQuery competitionQuery) {
+        PageResult pageResult = competitionService.findCompetitionInfo(competitionQuery);
+        return Result.ok(pageResult);
     }
 
 }

@@ -1,6 +1,8 @@
 package com.interagriculture.service;
 
+import com.interagriculture.common.PageResult;
 import com.interagriculture.entity.Data;
+import com.interagriculture.entity.query.DataQuery;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 
@@ -53,4 +55,10 @@ public interface DataService {
      */
     boolean deleteById(Integer dataId);
 
+    /**
+     * 分页查询资料信息
+     * @param dataQuery
+     * @return
+     */
+    PageResult findByPage(DataQuery dataQuery);
 }

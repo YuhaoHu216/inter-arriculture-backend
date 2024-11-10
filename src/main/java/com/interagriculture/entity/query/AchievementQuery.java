@@ -27,7 +27,7 @@ public class AchievementQuery implements Serializable {
      private String type;
      private Integer pageNum ;
      private Integer pageSize ;
-     private  static String orderBy = "user_id desc";
+     private String orderBy;
 
 
      public Integer getId() {

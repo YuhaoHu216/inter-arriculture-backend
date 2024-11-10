@@ -1,6 +1,7 @@
 package com.interagriculture.service.impl;
 
 import com.github.pagehelper.PageHelper;
+import com.interagriculture.common.PageResult;
 import com.interagriculture.entity.Competition;
 import com.interagriculture.entity.query.CompetitionQuery;
 import com.interagriculture.mapper.CompetitionMapper;
@@ -36,18 +37,6 @@ public class CompetitionServiceImpl implements CompetitionService {
         return this.competitionMapper.queryById(id);
     }
 
-    /**
-     * 分页查询
-     *
-     * @param competition 筛选条件
-     * @param pageRequest      分页对象
-     * @return 查询结果
-     */
-    @Override
-    public Page<Competition> queryByPage(Competition competition, PageRequest pageRequest) {
-        long total = this.competitionMapper.count(competition);
-        return new PageImpl<>(this.competitionMapper.queryAllByLimit(competition, pageRequest), pageRequest, total);
-    }
 
     /**
      * 新增数据
@@ -90,11 +79,7 @@ public class CompetitionServiceImpl implements CompetitionService {
      * @return
      */
     @Override
-    public List<Competition> findCompetitionInfo(CompetitionQuery competitionQuery) {
-        if(competitionQuery == null){
-            List<Competition> competitions = competitionMapper.selectByPage(competitionQuery);
-            return competitions;
-        }
+    public PageResult findCompetitionInfo(CompetitionQuery competitionQuery) {
         if(competitionQuery.getPageNum()!=null && competitionQuery.getPageSize()!=null){
             PageHelper.startPage(competitionQuery.getPageNum(),competitionQuery.getPageSize());
         }
@@ -102,6 +87,8 @@ public class CompetitionServiceImpl implements CompetitionService {
             PageHelper.orderBy(competitionQuery.getOrderBy());
         }
         List<Competition> competitions = competitionMapper.selectByPage(competitionQuery);
-        return competitions;
+        long count = competitionMapper.count(competitionQuery);
+
+        return new PageResult(count,competitions);
     }
 }

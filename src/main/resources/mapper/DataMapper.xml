@@ -52,13 +52,34 @@ data_iddata_nameoutside_chaindata_infotype
                 and data_id = #{dataId}
             </if>
             <if test="dataName != null and dataName != ''">
-                and data_name = #{dataName}
+                and data_name like concat('%',#{dataName},'%')
             </if>
             <if test="outsideChain != null and outsideChain != ''">
                 and outside_chain = #{outsideChain}
             </if>
             <if test="dataInfo != null and dataInfo != ''">
-                and data_info = #{dataInfo}
+                and data_info like concat('%',#{dataInfo},'%')
+            </if>
+            <if test="type != null">
+                and type like concat('%',#{type},'%')
+            </if>
+        </where>
+    </select>
+    <select id="selectByPage" resultType="com.interagriculture.entity.Data"
+            parameterType="com.interagriculture.entity.query.DataQuery">
+        select data_id,data_name,outside_chain,data_info,type from data
+        <where>
+            <if test="dataId != null">
+                and data_id = #{dataId}
+            </if>
+            <if test="dataName != null and dataName != ''">
+                and data_name like concat('%',#{dataName},'%')
+            </if>
+            <if test="outsideChain != null and outsideChain != ''">
+                and outside_chain = #{outsideChain}
+            </if>
+            <if test="dataInfo != null and dataInfo != ''">
+               and data_info like concat('%',#{dataInfo},)
             </if>
             <if test="type != null">
                 and type = #{type}

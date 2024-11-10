@@ -1,6 +1,8 @@
 package com.interagriculture.service;
 
+import com.interagriculture.common.PageResult;
 import com.interagriculture.entity.Project;
+import com.interagriculture.entity.query.ProjectQuery;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 
@@ -20,14 +22,6 @@ public interface ProjectService {
      */
     Project queryById(Integer projectId);
 
-    /**
-     * 分页查询
-     *
-     * @param project 筛选条件
-     * @param pageRequest      分页对象
-     * @return 查询结果
-     */
-    Page<Project> queryByPage(Project project, PageRequest pageRequest);
 
     /**
      * 新增数据
@@ -53,4 +47,10 @@ public interface ProjectService {
      */
     boolean deleteById(Integer projectId);
 
+    /**
+     * 分页条件查询
+     * @param projectQuery
+     * @return
+     */
+    PageResult findByPage(ProjectQuery projectQuery);
 }

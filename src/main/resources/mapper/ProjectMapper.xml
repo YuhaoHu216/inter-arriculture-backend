@@ -63,19 +63,48 @@ project_idproject_namemain_peoplememberstart_timestatusend_time
                 and project_name = #{projectName}
             </if>
             <if test="mainPeople != null and mainPeople != ''">
-                and main_people = #{mainPeople}
+                and main_people like concat('%',#{mainPeople},'%')
             </if>
             <if test="member != null and member != ''">
-                and member = #{member}
+                and member like concat('%',#{member},'%')
             </if>
             <if test="startTime != null">
-                and start_time = #{startTime}
+                and start_time &gt;= #{startTime}
             </if>
             <if test="status != null">
                 and status = #{status}
             </if>
             <if test="endTime != null">
-                and end_time = #{endTime}
+                and end_time &lt;= #{endTime}
+            </if>
+        </where>
+    </select>
+    <select id="selectByPage" resultType="com.interagriculture.entity.Project"
+            parameterType="com.interagriculture.entity.query.ProjectQuery">
+        select
+project_id,project_name,main_people,member,start_time,status,end_time
+        from project
+        <where>
+            <if test="projectId != null">
+                and project_id = #{projectId}
+            </if>
+            <if test="projectName != null and projectName != ''">
+                and project_name = #{projectName}
+            </if>
+            <if test="mainPeople != null and mainPeople != ''">
+                and main_people like concat('%',#{mainPeople},'%')
+            </if>
+            <if test="member != null and member != ''">
+                and member like concat('%',#{member},'%')
+            </if>
+            <if test="startTime != null">
+                and start_time &gt;= #{startTime}
+            </if>
+            <if test="status != null">
+                and status = #{status}
+            </if>
+            <if test="endTime != null">
+                and end_time &lt;= #{endTime}
             </if>
         </where>
     </select>

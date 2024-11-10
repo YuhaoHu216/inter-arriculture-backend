@@ -1,6 +1,7 @@
 package com.interagriculture.mapper;
 
 import com.interagriculture.entity.Data;
+import com.interagriculture.entity.query.DataQuery;
 import org.apache.ibatis.annotations.Param;
 import org.springframework.data.domain.Pageable;
 import java.util.List;
@@ -33,10 +34,10 @@ public interface DataMapper {
     /**
      * 统计总行数
      *
-     * @param data 查询条件
+     * @param dataQuery 查询条件
      * @return 总行数
      */
-    long count(Data data);
+    long count(DataQuery dataQuery);
 
     /**
      * 新增数据
@@ -79,5 +80,11 @@ public interface DataMapper {
      */
     int deleteById(Integer dataId);
 
+    /**
+     * 分页查询
+     * @param dataQuery
+     * @return
+     */
+    List<Data> selectByPage(DataQuery dataQuery);
 }
 
