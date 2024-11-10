@@ -79,4 +79,14 @@ public class StudioInfoServiceImpl implements StudioInfoService {
     public boolean deleteById(Integer id) {
         return this.studioInfoMapper.deleteById(id) > 0;
     }
+
+    /**
+     * 无条件查询实验室基本信息
+     * @return
+     */
+    @Override
+    public StudioInfo findEssInfo() {
+        StudioInfo studioInfo = studioInfoMapper.selectEssInfo();
+        return studioInfo;
+    }
 }

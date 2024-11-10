@@ -2,6 +2,7 @@ package com.interagriculture.mapper;
 
 import com.interagriculture.entity.StudioInfo;
 import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Select;
 import org.springframework.data.domain.Pageable;
 import java.util.List;
 
@@ -78,6 +79,13 @@ public interface StudioInfoMapper {
      * @return 影响行数
      */
     int deleteById(Integer id);
+
+    /**
+     * 查询基本信息
+     * @return
+     */
+    @Select("select * from studio_info")
+    StudioInfo selectEssInfo();
 
 }
 

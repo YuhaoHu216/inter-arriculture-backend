@@ -53,4 +53,10 @@ public interface StudioInfoService {
      */
     boolean deleteById(Integer id);
 
+    /**
+     * 查询实验室基本信息
+     * @return
+     */
+    StudioInfo findEssInfo();
+
 }

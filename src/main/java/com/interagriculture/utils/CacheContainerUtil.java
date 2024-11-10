@@ -3,6 +3,7 @@ package com.interagriculture.utils;
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import com.interagriculture.common.Constants;
+import org.springframework.stereotype.Component;
 
 import javax.annotation.PostConstruct;
 import java.util.concurrent.TimeUnit;
@@ -41,11 +42,13 @@ public class CacheContainerUtil {
      }
 
      public static boolean isEmpty(String key){
+          newCacheContainerSession();
           if(cacheContainerSession.getIfPresent(key)==null){
                return true;
           }
           return false;
      }
+
      public static void newCacheContainerCheckCode(){
           if(cacheContainerCheckCode == null){
                cacheContainerCheckCode =
@@ -53,8 +56,8 @@ public class CacheContainerUtil {
           }
      }
      public static void newCacheContainerSession(){
-          if(cacheContainerCheckCode == null){
-               cacheContainerCheckCode =
+          if(cacheContainerSession == null){
+               cacheContainerSession =
                        CacheBuilder.newBuilder().expireAfterWrite(Constants.一分钟*5, TimeUnit.MINUTES).build();
           }
      }

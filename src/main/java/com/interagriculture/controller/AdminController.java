@@ -2,6 +2,9 @@ package com.interagriculture.controller;
 
 import com.interagriculture.entity.Admin;
 import com.interagriculture.service.AdminService;
+import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.http.ResponseEntity;
@@ -17,12 +20,14 @@ import javax.annotation.Resource;
  */
 @RestController
 @RequestMapping("admin")
+@Slf4j
 public class AdminController {
     /**
      * 服务对象
      */
     @Resource
     private AdminService adminService;
+
 
     /**
      * 分页查询
