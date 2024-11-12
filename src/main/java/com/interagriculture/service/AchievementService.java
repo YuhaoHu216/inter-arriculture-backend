@@ -48,4 +48,6 @@ public interface AchievementService {
 
     PageResult selectByPage(AchievementQuery achievementQuery);
 
+    void saveOrUpdateInfo(Achievement achievement);
+
 }

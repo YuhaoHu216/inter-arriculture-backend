@@ -1,8 +1,10 @@
 package com.interagriculture.controller;
 
 import com.interagriculture.annotation.AdminVerify;
+import com.interagriculture.common.CustomException;
 import com.interagriculture.common.Result;
 import com.interagriculture.entity.Competition;
+import com.interagriculture.enums.ExceptionCodeEnum;
 import com.interagriculture.service.CompetitionService;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -42,5 +44,14 @@ public class AdminCompetitionController {
     @GetMapping("/{id}")
     public Result<Competition> getById(@PathVariable @NotNull Integer id){
         return Result.ok(competitionService.queryById(id));
+    }
+
+    @PostMapping("/delete")
+    public Result<Competition> deleteById(@RequestParam @NotNull Integer id){
+        boolean deleteRes = competitionService.deleteById(id);
+        if(!deleteRes){
+            throw new CustomException(ExceptionCodeEnum.DELETE_ERROR);
+        }
+        return Result.ok();
     }
 }

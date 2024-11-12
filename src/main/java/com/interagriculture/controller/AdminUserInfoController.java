@@ -53,4 +53,10 @@ public class AdminUserInfoController {
      public Result<UserInfo> getById(@PathVariable @NotNull Integer id){
           return Result.ok(userInfoService.selectById(id));
      }
+
+     @PostMapping("/delete")
+     public Result deleteById(@RequestParam @NotNull Integer id){
+          userInfoService.deleteById(id);
+          return Result.ok("删除成功");
+     }
 }

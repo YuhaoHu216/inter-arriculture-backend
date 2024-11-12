@@ -96,4 +96,12 @@ public class UserInfoServiceImpl implements UserInfoService {
      throw new CustomException(ExceptionCodeEnum.USER_NOT_EXIST);
 
     }
+
+    @Override
+    public void deleteById(Integer id) {
+        int i = userInfoMapper.deleteById(id);
+        if(i!=1){
+            throw new CustomException(ExceptionCodeEnum.USER_NOT_EXIST);
+        }
+    }
 }

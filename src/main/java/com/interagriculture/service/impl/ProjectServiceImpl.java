@@ -89,4 +89,9 @@ public class ProjectServiceImpl implements ProjectService {
         List<Project> projectList = projectMapper.selectByPage(projectQuery);
         return new PageResult(count,projectList);
     }
+
+    @Override
+    public void saveOrUpdate(Project project) {
+        projectMapper.insertOrUpdate(project);
+    }
 }

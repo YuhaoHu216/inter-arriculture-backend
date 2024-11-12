@@ -53,4 +53,10 @@ public interface ProjectService {
      * @return
      */
     PageResult findByPage(ProjectQuery projectQuery);
+
+    /**
+     * 新增或修改
+     * @param project
+     */
+    void saveOrUpdate(Project project);
 }

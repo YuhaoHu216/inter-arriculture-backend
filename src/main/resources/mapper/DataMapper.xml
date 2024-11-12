@@ -13,7 +13,7 @@
     <!--查询单个-->
     <select id="queryById" resultMap="DataMap">
         select
-data_iddata_nameoutside_chaindata_infotype
+data_id,data_name,outside_chain,data_info,type
         from data
         where data_id = #{dataId}
     </select>
@@ -109,6 +109,31 @@ data_iddata_nameoutside_chaindata_infotype
         </foreach>
         on duplicate key update
 data_name = values(data_name)outside_chain = values(outside_chain)data_info = values(data_info)type = values(type)
+    </insert>
+    <insert id="insertOrUpdate" parameterType="com.interagriculture.entity.Data">
+        insert into data
+            <trim prefix="(" suffix=")" suffixOverrides=",">
+                <if test="dataId != null">data_id,</if>
+                <if test="dataName != null and dataName != ''">data_name,</if>
+                <if test="outsideChain != null and outsideChain != ''">outside_chain,</if>
+                <if test="dataInfo != null and dataInfo != ''">data_info,</if>
+                <if test="type != null">`type`,</if>
+            </trim>
+            <trim prefix="values (" suffix=")" suffixOverrides=",">
+                <if test="dataId != null">#{dataId},</if>
+                <if test="dataName != null and dataName != ''">#{dataName},</if>
+                <if test="outsideChain != null and outsideChain != ''">#{outsideChain},</if>
+                <if test="dataInfo != null and dataInfo != ''">#{dataInfo},</if>
+                <if test="type != null">#{type},</if>
+            </trim>
+            on duplicate key update
+            <trim suffixOverrides=",">
+                <if test="dataName != null and dataName != ''">data_name=values(data_name),</if>
+                <if test="outsideChain != null and outsideChain != ''">outside_chain=values(outside_chain),</if>
+                <if test="dataInfo != null and dataInfo != ''">data_info=values(data_info),</if>
+                <if test="type != null"> `type` =values(`type`),</if>
+            </trim>
+
     </insert>
 
     <!--通过主键修改数据-->

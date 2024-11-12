@@ -61,4 +61,6 @@ public interface DataService {
      * @return
      */
     PageResult findByPage(DataQuery dataQuery);
+
+    void saveOrUpdate(Data data);
 }

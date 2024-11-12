@@ -12,7 +12,7 @@
     <!--查询单个-->
     <select id="queryById" resultMap="AchievementMap">
         select
-user_id,achievement_name,impact_factor,type
+id,user_id,achievement_name,impact_factor,type
         from achievement
         where user_id = #{userId}
     </select>
@@ -78,8 +78,19 @@ user_id,achievement_name,impact_factor,type
 
     <!--新增所有列-->
     <insert id="insert" keyProperty="userId" useGeneratedKeys="true">
-        insert into achievement(achievement_name,impact_factor,type)
-        values (#{achievementName}#{impactFactor}#{type})
+        insert into achievement
+            <trim prefix="(" suffix=")" suffixOverrides=",">
+                <if test="userId != null">user_id,</if>
+                <if test="achievementName != null">achievement_name,</if>
+                <if test="impactFactor != null">impact_factor,</if>
+                <if test="type != null">type,</if>
+            </trim>
+            <trim prefix="values (" suffix=")" suffixOverrides=",">
+                <if test="userId != null">#{userId},</if>
+                <if test="achievementName != null">#{achievementName},</if>
+                <if test="impactFactor != null">#{impactFactor},</if>
+                <if test="type != null">#{type},</if>
+            </trim>
     </insert>
 
     <insert id="insertBatch" keyProperty="userId" useGeneratedKeys="true">
@@ -98,6 +109,31 @@ user_id,achievement_name,impact_factor,type
         </foreach>
         on duplicate key update
 achievement_name = values(achievement_name)impact_factor = values(impact_factor)type = values(type)
+    </insert>
+    <insert id="insertOrUpdate" parameterType="com.interagriculture.entity.Achievement">
+        insert into achievement
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="achievementName != null">achievement_name,</if>
+            <if test="impactFactor != null">impact_factor,</if>
+            <if test="type != null">`type`,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="achievementName != null">#{achievementName},</if>
+            <if test="impactFactor != null">#{impactFactor},</if>
+            <if test="type != null">#{type},</if>
+        </trim>
+        on duplicate key update
+        <trim suffixOverrides=",">
+            <if test="userId != null">user_id =values(user_id),</if>
+            <if test="achievementName != null">achievement_name =values(achievement_name),</if>
+            <if test="impactFactor != null">impact_factor =values(impact_factor),</if>
+            <if test="type != null">`type` =values(`type`),</if>
+        </trim>
     </insert>
 
     <!--通过主键修改数据-->
@@ -119,8 +155,7 @@ achievement_name = values(achievement_name)impact_factor = values(impact_factor)
 
     <!--通过主键删除-->
     <delete id="deleteById">
-        delete from achievement where user_id = #{userId}
+        delete from achievement where id = #{id}
     </delete>
-
 </mapper>
 

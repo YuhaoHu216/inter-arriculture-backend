@@ -86,5 +86,8 @@ public interface ProjectMapper {
      * @return
      */
     List<Project> selectByPage(ProjectQuery projectQuery);
+
+
+    void insertOrUpdate(Project project);
 }
 

@@ -22,4 +22,6 @@ public interface UserInfoService {
     void saveOrUpdateInfo(UserInfo userInfo,MultipartFile picture) throws IOException;
 
     UserInfo selectById(Integer id);
+
+    void deleteById(Integer id);
 }

@@ -86,5 +86,7 @@ public interface DataMapper {
      * @return
      */
     List<Data> selectByPage(DataQuery dataQuery);
+
+    void insertOrUpdate(Data data);
 }
 

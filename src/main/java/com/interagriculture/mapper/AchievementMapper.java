@@ -81,5 +81,8 @@ public interface AchievementMapper {
     int deleteById(Integer userId);
 
     List<Achievement> selectByPage(AchievementQuery achievementQuery);
+
+
+    void insertOrUpdate(Achievement achievement);
 }
 

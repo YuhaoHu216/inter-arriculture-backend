@@ -17,6 +17,7 @@ public enum ExceptionCodeEnum {
     FORMAT_ERROR(403,"格式错误"),
     LOGGING_FIRST(406,"登录超时，请先登录"),
     FILE_UPLOAD_FAIL(504,"文件上传失败"),
+    DELETE_ERROR(506,"删除失败"),
     ERROR_LOGIN(505,"账号或密码错误");
 
     private Integer code;

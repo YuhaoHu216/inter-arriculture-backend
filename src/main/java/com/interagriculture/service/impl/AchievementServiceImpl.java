@@ -96,4 +96,18 @@ public class AchievementServiceImpl implements AchievementService {
         PageResult pageResult = new PageResult(count, achievementList);
         return pageResult;
     }
+
+    /**
+     * 添加或更新
+     * @param achievement
+     */
+    @Override
+    public void saveOrUpdateInfo(Achievement achievement) {
+        if(achievement.getUserId()==null){
+            achievementMapper.insert(achievement);
+        }else {
+            achievementMapper.insertOrUpdate(achievement);
+        }
+
+    }
 }

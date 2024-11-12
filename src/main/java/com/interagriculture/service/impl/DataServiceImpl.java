@@ -93,4 +93,9 @@ public class DataServiceImpl implements DataService {
         List<Data> dataList = dataMapper.selectByPage(dataQuery);
         return new PageResult(count,dataList);
     }
+
+    @Override
+    public void saveOrUpdate(Data data) {
+        dataMapper.insertOrUpdate(data);
+    }
 }
