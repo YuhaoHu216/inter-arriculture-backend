@@ -5,6 +5,7 @@ import com.interagriculture.entity.Competition;
 import com.interagriculture.entity.query.CompetitionQuery;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
@@ -56,4 +57,9 @@ public interface CompetitionService {
      */
     PageResult findCompetitionInfo(CompetitionQuery competitionQuery);
 
+    /**
+     * 添加或修改竞赛信息
+     * @param competition
+     */
+    void saveOrUpdateInfo(Competition competition, MultipartFile picture);
 }

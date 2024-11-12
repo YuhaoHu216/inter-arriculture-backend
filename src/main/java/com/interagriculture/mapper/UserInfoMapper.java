@@ -4,6 +4,7 @@ import com.interagriculture.entity.UserInfo;
 import com.interagriculture.entity.query.UserInfoQuery;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Select;
 import org.apache.ibatis.annotations.Update;
 import org.springframework.data.domain.Pageable;
 import java.util.List;
@@ -87,5 +88,9 @@ public interface UserInfoMapper {
 
     @Update("update user_info set picture = #{picture} where id = #{id}")
     void updateByUserId(UserInfo userInfo);
+
+    @Select("select * from user_info where id = #{id}")
+    UserInfo selectById(Integer id);
+
 }
 

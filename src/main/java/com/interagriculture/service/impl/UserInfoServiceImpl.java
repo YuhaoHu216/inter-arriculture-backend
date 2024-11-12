@@ -1,11 +1,17 @@
 package com.interagriculture.service.impl;
 
 import com.github.pagehelper.PageHelper;
+import com.interagriculture.common.Constants;
+import com.interagriculture.common.CustomException;
+import com.interagriculture.common.FilePathConstants;
 import com.interagriculture.common.PageResult;
 import com.interagriculture.entity.UserInfo;
+import com.interagriculture.enums.ExceptionCodeEnum;
+import com.interagriculture.enums.PictureTypeEnum;
 import com.interagriculture.mapper.UserInfoMapper;
 import com.interagriculture.entity.query.UserInfoQuery;
 import com.interagriculture.service.UserInfoService;
+import com.interagriculture.utils.CacheContainerUtil;
 import com.interagriculture.utils.UploadFileUtil;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Value;
@@ -14,7 +20,10 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.annotation.Resource;
+import java.io.File;
+import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.List;
 
 /**
@@ -59,11 +68,22 @@ public class UserInfoServiceImpl implements UserInfoService {
 
     @Override
     @Transactional
-    public void saveOrUpdateInfo(UserInfo userInfo, MultipartFile avatarCover,MultipartFile avatarFile) throws IOException {
+    public void saveOrUpdateInfo(UserInfo userInfo,MultipartFile picture) {
         //id为空，则为添加信息
         //添加后返回id
-        userInfoMapper.insertOrUpdate(userInfo);
-        uploadFileUtil.uploadUserFile(userInfo,avatarCover,avatarFile);
+        //如果是添加，先添加基本信息，
+        //添加操作
+        if(picture==null){
+            userInfoMapper.insertOrUpdate(userInfo);
+            return;
+        }
+            String searchPath = uploadFileUtil.uploadUserFile(Constants.STUDENT, userInfo.getStudentId(), picture);
+            userInfo.setPicture(searchPath);
+            try {
+                userInfoMapper.insertOrUpdate(userInfo);
+            }catch (Exception e){
+                throw new CustomException(ExceptionCodeEnum.FORMAT_ERROR);
+            }
 
     }
 
@@ -71,11 +91,9 @@ public class UserInfoServiceImpl implements UserInfoService {
     public UserInfo selectById(Integer id) {
         UserInfo userInfo = userInfoMapper.queryById(id);
         if(userInfo!=null){
-
             return userInfo;
         }
-        //TODO 错误响应
-        return null;
-//        throw new Exception("错误请求");
+     throw new CustomException(ExceptionCodeEnum.USER_NOT_EXIST);
+
     }
 }

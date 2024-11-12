@@ -11,6 +11,7 @@ spring:
   web:
     favicon:
       enabled: false
+
   #错误页处理
   mvc:
     resources:
@@ -20,6 +21,9 @@ spring:
     multipart:
       max-file-size: 15MB
       max-request-size: 15MB
+      enabled: true
+      #临时文件存储位置
+      location: C:/upload/direction
   datasource:
     url: jdbc:mysql://localhost:3306/inter_agriculture?serverTimezone=GMT%2B8&useUnicode=true&characterEncoding=utf8&useSSL=false
     username: root
@@ -66,5 +70,10 @@ file:
   upload:
     path: C:/Users/A/Desktop/YM2.1/inter_agriculture/upload/
 # application.yml
-
-
+logging:
+  level:
+    org:
+      springframework:
+        web:
+          multipart: debug
+#spring.servlet.multipart.location=/path/to/your/temp/directory

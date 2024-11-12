@@ -135,6 +135,7 @@ student_id,name,specialty,email,qq,picture,blog,direction
             <if test="qq!=null">qq=values(qq),</if>
             <if test="picture!=null and picture!=''">picture=values(picture),</if>
             <if test="blog!=null and blog!=''">blog=values(blog),</if>
+            <if test="picture!=null and picture!=''">picture=values(picture),</if>
             <if test="direction!=null and direction!=''">direction=values(direction),</if>
         </trim>
     </insert>

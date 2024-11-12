@@ -35,6 +35,11 @@ public class UserInfoController {
         PageResult pageResult = userInfoService.selectByPage(userInfoQuery);
         return Result.ok(pageResult);
     }
+    @GetMapping("/getById")
+    public Result<UserInfo> getById(@RequestParam Integer id){
+        UserInfo userInfo = userInfoService.selectById(id);
+        return Result.ok(userInfo);
+    }
 
 }
 

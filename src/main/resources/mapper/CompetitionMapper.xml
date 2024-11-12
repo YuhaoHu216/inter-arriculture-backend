@@ -14,7 +14,7 @@
     <!--查询单个-->
     <select id="queryById" resultMap="CompetitionMap">
         select
-idcompetition_nameachievementparticipantattend_timepicture
+id,competition_name,achievement,participant,attend_time,picture
         from competition
         where id = #{id}
     </select>
@@ -90,8 +90,21 @@ idcompetition_nameachievementparticipantattend_timepicture
 
     <!--新增所有列-->
     <insert id="insert" keyProperty="id" useGeneratedKeys="true">
-        insert into competition(competition_nameachievementparticipantattend_timepicture)
-        values (#{competitionName}#{achievement}#{participant}#{attendTime}#{picture})
+        insert into competition
+            <trim suffix=")" prefix="(" suffixOverrides=",">
+                <if test="competitionName!=null and competitionName!=''">competition_name,</if>
+                <if test="achievement!=null and achievement!=''">achievement,</if>
+                <if test="participant!=null and participant!=''">participant,</if>
+                <if test="attendTime!=null and attendTime!=''">attend_time,</if>
+                <if test="picture!=null and picture!=''">picture,</if>
+            </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+               <if test="competitionName!=null and competitionName!=''">#{competitionName},</if>
+               <if test="achievement!=null and achievement!=''">#{achievement},</if>
+               <if test="participant!=null and participant!=''">#{participant},</if>
+               <if test="attendTime!=null and attendTime!=''">#{attendTime},</if>
+               <if test="picture!=null and picture!=''">#{picture},</if>
+        </trim>
     </insert>
 
     <insert id="insertBatch" keyProperty="id" useGeneratedKeys="true">
@@ -110,6 +123,33 @@ idcompetition_nameachievementparticipantattend_timepicture
         </foreach>
         on duplicate key update
 competition_name = values(competition_name)achievement = values(achievement)participant = values(participant)attend_time = values(attend_time)picture = values(picture)
+    </insert>
+    <insert id="insertOrUpdate" parameterType="com.interagriculture.entity.Competition">
+        insert into competition
+            <trim prefix="(" suffix=")" suffixOverrides=",">
+                <if test="id != null">id,</if>
+                <if test="competitionName != null and competitionName != ''">competition_name,</if>
+                <if test="achievement != null and achievement != ''">achievement,</if>
+                <if test="participant != null and participant != ''">participant,</if>
+                <if test="attendTime != null and attendTime != ''">attend_time,</if>
+                <if test="picture != null and picture != ''">picture,</if>
+            </trim>
+                <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+                <if test="id != null">#{id},</if>
+                <if test="competitionName != null and competitionName != ''">#{competitionName},</if>
+                <if test="achievement != null and achievement != ''">#{achievement},</if>
+                <if test="participant != null and participant != ''">#{participant},</if>
+                <if test="attendTime != null and attendTime != ''">#{attendTime},</if>
+                <if test="picture != null and picture != ''">#{picture},</if>
+            </trim>
+        on duplicate key update
+        <trim suffixOverrides=",">
+            <if test="competitionName != null and competitionName != ''">competition_name = values(competition_name),</if>
+            <if test="achievement != null and achievement != ''">achievement = values(achievement),</if>
+            <if test="participant != null and participant != ''">participant = values(participant),</if>
+            <if test="attendTime != null and attendTime != ''">attend_time = values(attend_time),</if>
+            <if test="picture != null and picture != ''">picture = values(picture),</if>
+        </trim>
     </insert>
 
     <!--通过主键修改数据-->

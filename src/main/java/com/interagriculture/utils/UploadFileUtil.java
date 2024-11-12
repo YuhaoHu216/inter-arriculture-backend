@@ -1,15 +1,21 @@
 package com.interagriculture.utils;
 
+import com.interagriculture.common.Constants;
+import com.interagriculture.common.CustomException;
 import com.interagriculture.common.FilePathConstants;
 import com.interagriculture.entity.UserInfo;
+import com.interagriculture.enums.ExceptionCodeEnum;
+import com.interagriculture.enums.PictureTypeEnum;
 import com.interagriculture.mapper.UserInfoMapper;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.annotation.Resource;
-import java.io.File;
-import java.io.IOException;
+import java.io.*;
+import java.util.UUID;
 
 /**
  * 上传图片存入图片工具
@@ -24,23 +30,27 @@ public class UploadFileUtil {
 
 
      /**
-      * 存入用户信息图片
-      * @param avatarCover 大图 avatarFile小图
+      * 存入图片
+      * @param picture
       * @return
       */
-     public void uploadUserFile(UserInfo userInfo, MultipartFile avatarCover, MultipartFile avatarFile) throws IOException {
-          String path = filePath+ FilePathConstants.用户图片地址;
+     public String uploadUserFile(Integer type,Integer userId,MultipartFile picture)  {
+          String path = filePath+ PictureTypeEnum.getFilePath(type)+"\\"+userId;
           File file = new File(path);
           if(!file.exists()){
-               file.mkdir();
+               file.mkdirs();
           }
-          String filePath = file.getPath()+ "/" + userInfo.getStudentId() + FilePathConstants.图片后缀;
-          avatarFile.transferTo(new File(filePath));
-          avatarCover.transferTo(new File(filePath+FilePathConstants.cover图));
-          String dataFile = filePath + " " + filePath+FilePathConstants.cover图;
-          UserInfo updateInfo = new UserInfo();
-          updateInfo.setId(userInfo.getId());
-          updateInfo.setPicture(dataFile);
-          userInfoMapper.updateByUserId(updateInfo);
+          String searchPath = userId + FilePathConstants.图片后缀;
+
+          try {
+               picture.transferTo(new File(file,searchPath));
+          } catch (IOException e) {
+               e.printStackTrace();
+          }
+
+          return searchPath;
      }
+
+
+
 }

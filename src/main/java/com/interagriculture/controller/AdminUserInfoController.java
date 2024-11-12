@@ -1,5 +1,6 @@
 package com.interagriculture.controller;
 
+import com.interagriculture.annotation.AdminVerify;
 import com.interagriculture.common.Result;
 import com.interagriculture.entity.UserInfo;
 import com.interagriculture.service.UserInfoService;
@@ -24,10 +25,27 @@ public class AdminUserInfoController {
       * 添加或更新成员信息
       */
      @PostMapping("/saveOrUpdateInfo")
-     public Result saveOrUpdateInfo(@RequestBody @Valid UserInfo userInfo,
-                                    @RequestParam(required = false,name = "pictureCover") MultipartFile avatarCover,
-                                    @RequestParam(required = false,name = "pictureFile") MultipartFile avatarFile) throws IOException {
-               userInfoService.saveOrUpdateInfo(userInfo,avatarCover,avatarFile);
+     @AdminVerify
+     public Result saveOrUpdateInfo(Integer id,
+                                    Integer studentId,
+                                    String name,
+                                    String specialty,
+                                    String email,
+                                    String qq,
+                                    String direction,
+                                    String blog,
+                                    @RequestParam MultipartFile picture) throws IOException {
+
+          UserInfo userInfo = new UserInfo();
+          userInfo.setId(id);
+          userInfo.setStudentId(studentId);
+          userInfo.setName(name);
+          userInfo.setSpecialty(specialty);
+          userInfo.setEmail(email);
+          userInfo.setQq(qq);
+          userInfo.setDirection(direction);
+          userInfo.setBlog(blog);
+          userInfoService.saveOrUpdateInfo(userInfo,picture);
           return Result.ok();
      }
 

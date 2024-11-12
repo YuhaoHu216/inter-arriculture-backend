@@ -82,5 +82,10 @@ public interface CompetitionMapper {
 
     List<Competition> selectByPage(CompetitionQuery competitionQuery);
 
+    /**
+     * 插入或更新
+     * @param competition
+     */
+    void insertOrUpdate(Competition competition);
 }
 

@@ -19,7 +19,7 @@ public interface UserInfoService {
 
     PageResult selectByPage(UserInfoQuery userInfoQuery);
 
-    void saveOrUpdateInfo(UserInfo userInfo, MultipartFile avatarCover,MultipartFile avatarFile) throws IOException;
+    void saveOrUpdateInfo(UserInfo userInfo,MultipartFile picture) throws IOException;
 
     UserInfo selectById(Integer id);
 }
