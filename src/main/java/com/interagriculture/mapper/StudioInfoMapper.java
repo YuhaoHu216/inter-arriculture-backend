@@ -87,5 +87,6 @@ public interface StudioInfoMapper {
     @Select("select * from studio_info")
     StudioInfo selectEssInfo();
 
+    void insertOrUpdate(StudioInfo studioInfo);
 }
 

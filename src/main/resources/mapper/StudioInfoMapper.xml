@@ -82,6 +82,27 @@ idbrief_introductionpictureaddress
         on duplicate key update
 brief_introduction = values(brief_introduction)picture = values(picture)address = values(address)
     </insert>
+    <insert id="insertOrUpdate" parameterType="com.interagriculture.entity.StudioInfo">
+        insert into studio_info
+            <trim prefix="(" suffix=")" suffixOverrides=",">
+                <if test="id != null">id,</if>
+                <if test="briefIntroduction != null and briefIntroduction != ''">brief_introduction,</if>
+                <if test="picture != null and picture != ''">picture,</if>
+                <if test="address != null and address != ''">address,</if>
+            </trim>
+            <trim prefix="values (" suffix=")" suffixOverrides=",">
+                <if test="id != null">#{id},</if>
+                <if test="briefIntroduction != null and briefIntroduction != ''">#{briefIntroduction},</if>
+                <if test="picture != null and picture != ''">#{picture},</if>
+                <if test="address != null and address != ''">#{address},</if>
+            </trim>
+            on duplicate key update
+        <trim suffixOverrides=",">
+                <if test="briefIntroduction != null and briefIntroduction != ''">brief_introduction = values(brief_introduction),</if>
+                <if test="picture != null and picture != ''">picture = values(picture),</if>
+                <if test="address != null and address != ''">address = values(address),</if>
+        </trim>
+    </insert>
 
     <!--通过主键修改数据-->
     <update id="update">

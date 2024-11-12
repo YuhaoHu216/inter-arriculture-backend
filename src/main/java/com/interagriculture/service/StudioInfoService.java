@@ -3,6 +3,7 @@ package com.interagriculture.service;
 import com.interagriculture.entity.StudioInfo;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.web.multipart.MultipartFile;
 
 /**
  * (StudioInfo)表服务接口
@@ -59,4 +60,10 @@ public interface StudioInfoService {
      */
     StudioInfo findEssInfo();
 
+    /**
+     * 更新实验室信息
+     * @param studioInfo
+     * @param picture
+     */
+    void saveOrUpdateInfo(StudioInfo studioInfo, MultipartFile picture);
 }

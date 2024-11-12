@@ -1,12 +1,15 @@
 package com.interagriculture.service.impl;
 
+import com.interagriculture.common.Constants;
 import com.interagriculture.entity.StudioInfo;
 import com.interagriculture.mapper.StudioInfoMapper;
 import com.interagriculture.service.StudioInfoService;
+import com.interagriculture.utils.UploadFileUtil;
 import org.springframework.stereotype.Service;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.web.multipart.MultipartFile;
 
 import javax.annotation.Resource;
 
@@ -20,6 +23,8 @@ import javax.annotation.Resource;
 public class StudioInfoServiceImpl implements StudioInfoService {
     @Resource
     private StudioInfoMapper studioInfoMapper;
+    @Resource
+    private UploadFileUtil uploadFileUtil;
 
     /**
      * 通过ID查询单条数据
@@ -88,5 +93,12 @@ public class StudioInfoServiceImpl implements StudioInfoService {
     public StudioInfo findEssInfo() {
         StudioInfo studioInfo = studioInfoMapper.selectEssInfo();
         return studioInfo;
+    }
+
+    @Override
+    public void saveOrUpdateInfo(StudioInfo studioInfo, MultipartFile picture) {
+        String searchPath = uploadFileUtil.uploadUserFile(Constants.MAP, studioInfo.getId(), picture);
+        studioInfo.setPicture(searchPath);
+        studioInfoMapper.insertOrUpdate(studioInfo);
     }
 }
