@@ -78,6 +78,8 @@ public class CompetitionServiceImpl implements CompetitionService {
      */
     @Override
     public boolean deleteById(Integer id) {
+        Competition competition = competitionMapper.queryById(id);
+        uploadFileUtil.removePicture(Constants.COMPETITION,competition.getId(),competition.getPicture());
         return this.competitionMapper.deleteById(id) > 0;
     }
 

@@ -6,7 +6,7 @@ project:
   folder: C:/Users/A/Desktop/YM2.1/inter_agriculture/log #日志文件地址
 log:
   root:
-    level: info
+    level: debug
 spring:
   web:
     favicon:

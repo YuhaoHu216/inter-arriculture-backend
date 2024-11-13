@@ -23,5 +23,5 @@ public interface UserInfoService {
 
     UserInfo selectById(Integer id);
 
-    void deleteById(Integer id);
+    void deleteById(Integer teacherId);
 }

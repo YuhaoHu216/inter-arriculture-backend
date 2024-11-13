@@ -99,7 +99,9 @@ public class UserInfoServiceImpl implements UserInfoService {
 
     @Override
     public void deleteById(Integer id) {
+        UserInfo userInfo = userInfoMapper.selectById(id);
         int i = userInfoMapper.deleteById(id);
+        uploadFileUtil.removePicture(Constants.STUDENT,userInfo.getStudentId(),userInfo.getPicture());
         if(i!=1){
             throw new CustomException(ExceptionCodeEnum.USER_NOT_EXIST);
         }

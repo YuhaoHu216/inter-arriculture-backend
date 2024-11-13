@@ -25,9 +25,6 @@ import java.util.UUID;
 public class UploadFileUtil {
      @Value("${file.upload.path}")
      private String filePath;
-     @Resource
-     private UserInfoMapper userInfoMapper;
-
 
      /**
       * 存入图片
@@ -35,6 +32,9 @@ public class UploadFileUtil {
       * @return
       */
      public String uploadUserFile(Integer type,Integer userId,MultipartFile picture)  {
+          if(picture==null){
+               return null;
+          }
           String path = filePath+ PictureTypeEnum.getFilePath(type)+"\\"+userId;
           File file = new File(path);
           if(!file.exists()){
@@ -47,10 +47,16 @@ public class UploadFileUtil {
           } catch (IOException e) {
                e.printStackTrace();
           }
-
           return searchPath;
      }
 
-
+     public void removePicture(Integer type,Integer userId,String picturePath){
+          String fileMidPath = PictureTypeEnum.getFilePath(type);
+          String path = filePath+fileMidPath+ userId + picturePath;
+          File file = new File(path);
+          if(file.exists()){
+               file.delete();
+          }
+     }
 
 }

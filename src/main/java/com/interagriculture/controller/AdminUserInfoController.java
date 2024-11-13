@@ -25,7 +25,7 @@ public class AdminUserInfoController {
       * 添加或更新成员信息
       */
      @PostMapping("/saveOrUpdateInfo")
-     @AdminVerify
+//     @AdminVerify
      public Result saveOrUpdateInfo(Integer id,
                                     Integer studentId,
                                     String name,
@@ -55,8 +55,8 @@ public class AdminUserInfoController {
      }
 
      @PostMapping("/delete")
-     public Result deleteById(@RequestParam @NotNull Integer id){
-          userInfoService.deleteById(id);
+     public Result deleteById(@RequestParam @NotNull Integer teacherId){
+          userInfoService.deleteById(teacherId);
           return Result.ok("删除成功");
      }
 }
