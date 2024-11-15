@@ -81,6 +81,6 @@ public interface AdminMapper {
     int deleteById(Integer id);
 
     @Select("select * from admin where account=#{account}")
-    Admin queryByAccount(String account);
+    Admin queryByAccount(Integer account);
 }
 

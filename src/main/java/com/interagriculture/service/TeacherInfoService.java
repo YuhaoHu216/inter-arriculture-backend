@@ -1,6 +1,8 @@
 package com.interagriculture.service;
 
+import com.interagriculture.common.PageResult;
 import com.interagriculture.entity.TeacherInfo;
+import com.interagriculture.entity.query.TeacherInfoQuery;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.web.multipart.MultipartFile;
@@ -20,15 +22,6 @@ public interface TeacherInfoService {
      * @return 实例对象
      */
     TeacherInfo queryById(Integer teacherId);
-
-    /**
-     * 分页查询
-     *
-     * @param teacherInfo 筛选条件
-     * @param pageRequest      分页对象
-     * @return 查询结果
-     */
-    Page<TeacherInfo> queryByPage(TeacherInfo teacherInfo, PageRequest pageRequest);
 
     /**
      * 新增数据
@@ -60,4 +53,11 @@ public interface TeacherInfoService {
      * @param picture
      */
     void saveOrUpdateInfo(TeacherInfo teacherInfo, MultipartFile picture);
+
+    /**
+     * 分页查询
+     * @param teacherInfoQuery
+     * @return
+     */
+    PageResult findByPage(TeacherInfoQuery teacherInfoQuery);
 }

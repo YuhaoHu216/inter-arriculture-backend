@@ -1,5 +1,6 @@
 package com.interagriculture.controller;
 
+import com.interagriculture.annotation.AdminVerify;
 import com.interagriculture.common.Result;
 import com.interagriculture.entity.StudioInfo;
 import com.interagriculture.service.StudioInfoService;
@@ -24,11 +25,12 @@ public class AdminStudioInfoController {
     private StudioInfoService studioInfoService;
 
     @PostMapping("/saveOrUpdate")
+    @AdminVerify
     public Result saveOrUpdate(
             Integer id,
             String briefIntroduction,
             String address,
-            @RequestPart MultipartFile picture){
+            @RequestPart(required = false) MultipartFile picture){
         StudioInfo studioInfo = new StudioInfo();
         studioInfo.setId(id);
         studioInfo.setAddress(address);

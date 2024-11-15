@@ -55,4 +55,6 @@ public interface AdminService {
     boolean deleteById(Integer id);
 
     String loginCheck(LoginDto loginDto);
+
+    Admin queryByAccount(Integer account);
 }

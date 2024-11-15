@@ -1,5 +1,6 @@
 package com.interagriculture.controller;
 
+import com.interagriculture.annotation.AdminVerify;
 import com.interagriculture.common.Result;
 import com.interagriculture.entity.TeacherInfo;
 import com.interagriculture.service.TeacherInfoService;
@@ -20,11 +21,12 @@ public class AdminTeacherController {
     private TeacherInfoService teacherInfoService;
 
     @PostMapping("/saveOrUpdateInfo")
+    @AdminVerify
     public Result saveOrUpdateInfo(Integer teacherId,
                                    String teacherName,
                                    String title,
                                    String essentialInfo,
-                                   @RequestPart MultipartFile picture) {
+                                   @RequestPart(required = false) MultipartFile picture) {
         TeacherInfo teacherInfo = new TeacherInfo();
         teacherInfo.setEssentialInfo(essentialInfo);
         teacherInfo.setTeacherName(teacherName);
@@ -35,11 +37,13 @@ public class AdminTeacherController {
     }
 
     @PostMapping("/delete")
+    @AdminVerify
     public Result deleteById(@RequestParam @NotNull Integer teacherId) {
         teacherInfoService.deleteById(teacherId);
         return Result.ok();
     }
     @GetMapping("/{id}")
+    @AdminVerify
     public Result<TeacherInfo> getById(@PathVariable @NotNull Integer id) {
         return Result.ok(teacherInfoService.queryById(id));
     }

@@ -1,8 +1,11 @@
 package com.interagriculture.service.impl;
 
+import com.github.pagehelper.PageHelper;
 import com.interagriculture.common.Constants;
 import com.interagriculture.common.CustomException;
+import com.interagriculture.common.PageResult;
 import com.interagriculture.entity.TeacherInfo;
+import com.interagriculture.entity.query.TeacherInfoQuery;
 import com.interagriculture.enums.ExceptionCodeEnum;
 import com.interagriculture.mapper.TeacherInfoMapper;
 import com.interagriculture.service.TeacherInfoService;
@@ -14,6 +17,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.annotation.Resource;
+import java.util.List;
 
 /**
  * (TeacherInfo)表服务实现类
@@ -37,19 +41,6 @@ public class TeacherInfoServiceImpl implements TeacherInfoService {
     @Override
     public TeacherInfo queryById(Integer teacherId) {
         return this.teacherInfoMapper.queryById(teacherId);
-    }
-
-    /**
-     * 分页查询
-     *
-     * @param teacherInfo 筛选条件
-     * @param pageRequest      分页对象
-     * @return 查询结果
-     */
-    @Override
-    public Page<TeacherInfo> queryByPage(TeacherInfo teacherInfo, PageRequest pageRequest) {
-        long total = this.teacherInfoMapper.count(teacherInfo);
-        return new PageImpl<>(this.teacherInfoMapper.queryAllByLimit(teacherInfo, pageRequest), pageRequest, total);
     }
 
     /**
@@ -109,5 +100,23 @@ public class TeacherInfoServiceImpl implements TeacherInfoService {
         String searchPath = uploadFileUtil.uploadUserFile(Constants.TEACHER, teacherInfo.getTeacherId(), picture);
         teacherInfo.setPicture(searchPath);
         teacherInfoMapper.insertOrUpdate(teacherInfo);
+    }
+
+    /**
+     * 分页查询
+     * @param teacherInfoQuery
+     * @return
+     */
+    @Override
+    public PageResult findByPage(TeacherInfoQuery teacherInfoQuery) {
+        if(teacherInfoQuery!=null && teacherInfoQuery.getPageNum()!=null && teacherInfoQuery.getPageSize()!=null){
+            PageHelper.startPage(teacherInfoQuery.getPageNum(),teacherInfoQuery.getPageSize());
+        }
+        if(teacherInfoQuery!=null && teacherInfoQuery.getOrderBy()!=null){
+            PageHelper.startPage(teacherInfoQuery.getOrderBy());
+        }
+        List<TeacherInfo> teacherInfos = teacherInfoMapper.queryAllByPage(teacherInfoQuery);
+        long count = teacherInfoMapper.count(teacherInfoQuery);
+        return new PageResult(count,teacherInfos);
     }
 }

@@ -1,6 +1,7 @@
 package com.interagriculture.mapper;
 
 import com.interagriculture.entity.TeacherInfo;
+import com.interagriculture.entity.query.TeacherInfoQuery;
 import org.apache.ibatis.annotations.Param;
 import org.springframework.data.domain.Pageable;
 import java.util.List;
@@ -33,10 +34,10 @@ public interface TeacherInfoMapper {
     /**
      * 统计总行数
      *
-     * @param teacherInfo 查询条件
+     * @param teacherInfoQuery 查询条件
      * @return 总行数
      */
-    long count(TeacherInfo teacherInfo);
+    long count(TeacherInfoQuery teacherInfoQuery);
 
     /**
      * 新增数据
@@ -80,5 +81,7 @@ public interface TeacherInfoMapper {
     int deleteById(Integer teacherId);
 
     void insertOrUpdate(TeacherInfo teacherInfo);
+
+    List<TeacherInfo> queryAllByPage(TeacherInfoQuery teacherInfoQuery);
 }
 

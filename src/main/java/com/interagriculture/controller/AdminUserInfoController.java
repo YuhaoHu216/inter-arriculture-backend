@@ -25,7 +25,7 @@ public class AdminUserInfoController {
       * 添加或更新成员信息
       */
      @PostMapping("/saveOrUpdateInfo")
-//     @AdminVerify
+     @AdminVerify
      public Result saveOrUpdateInfo(Integer id,
                                     Integer studentId,
                                     String name,
@@ -34,7 +34,8 @@ public class AdminUserInfoController {
                                     String qq,
                                     String direction,
                                     String blog,
-                                    @RequestParam MultipartFile picture) throws IOException {
+                                    String briInfo,
+                                    @RequestParam(required = false) MultipartFile picture) throws IOException {
 
           UserInfo userInfo = new UserInfo();
           userInfo.setId(id);
@@ -45,18 +46,21 @@ public class AdminUserInfoController {
           userInfo.setQq(qq);
           userInfo.setDirection(direction);
           userInfo.setBlog(blog);
+          userInfo.setBriInfo(briInfo);
           userInfoService.saveOrUpdateInfo(userInfo,picture);
           return Result.ok();
      }
 
      @GetMapping("/{id}")
+     @AdminVerify
      public Result<UserInfo> getById(@PathVariable @NotNull Integer id){
           return Result.ok(userInfoService.selectById(id));
      }
 
      @PostMapping("/delete")
-     public Result deleteById(@RequestParam @NotNull Integer teacherId){
-          userInfoService.deleteById(teacherId);
+     @AdminVerify
+     public Result deleteById(@RequestParam @NotNull Integer id){
+          userInfoService.deleteById(id);
           return Result.ok("删除成功");
      }
 }

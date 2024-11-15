@@ -1,5 +1,6 @@
 package com.interagriculture.controller;
 
+import com.interagriculture.annotation.AdminVerify;
 import com.interagriculture.common.Constants;
 import com.interagriculture.common.CustomException;
 import com.interagriculture.common.FilePathConstants;
@@ -13,6 +14,7 @@ import java.io.File;
 import java.io.IOException;
 
 /**
+ * 上传图片  //弃用 在临时文件里找不到 multipartFile
  * @author 11 2024/11/11
  */
 @RestController
@@ -26,6 +28,7 @@ public class PicturePlaceController {
      * @return
      */
     @PostMapping("/uploading")
+    @AdminVerify
     public Result uploading(MultipartFile picture,Integer type,Integer userId) throws IOException {
 //        @RequestBody Integer type,
 //        @RequestBody Integer userId,
@@ -48,18 +51,7 @@ public class PicturePlaceController {
                 stringBuffer.append(FilePathConstants.比赛图片地址).append(userId);
                 break;
         }
-        CacheContainerUtil.putFile(stringBuffer.toString(),picture);
+//        CacheContainerUtil.putFile(stringBuffer.toString(),picture);
         return Result.ok();
-    }
-    @GetMapping("/test11")
-    public String test11(MultipartFile multipartFile) throws IOException {
-        File file = new File("C:\\Users\\A\\Desktop\\YM2.1\\inter_agriculture\\upload\\student");
-        if(!file.exists()){
-            file.mkdir();
-        }
-        File file1 = new File(file, multipartFile.getOriginalFilename());
-        multipartFile.transferTo(file1);
-        return "ok";
-
     }
 }

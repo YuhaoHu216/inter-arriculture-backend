@@ -23,13 +23,13 @@ public class AdminCompetitionController {
     private CompetitionService competitionService;
 
     @PostMapping("/saveOrUpdateInfo")
-//    @AdminVerify
+    @AdminVerify
     public Result saveOrUpdateInfo(Integer id,
                                    String competitionName,
                                    String achievement,
                                    String participant,
                                    String attendTime,
-                                   @RequestPart MultipartFile picture){
+                                   @RequestPart(required = false) MultipartFile picture){
         Competition competition = new Competition();
         competition.setCompetitionName(competitionName);
         competition.setId(id);
@@ -42,11 +42,13 @@ public class AdminCompetitionController {
     }
 
     @GetMapping("/{id}")
+    @AdminVerify
     public Result<Competition> getById(@PathVariable @NotNull Integer id){
         return Result.ok(competitionService.queryById(id));
     }
 
     @PostMapping("/delete")
+    @AdminVerify
     public Result<Competition> deleteById(@RequestParam @NotNull Integer id){
         boolean deleteRes = competitionService.deleteById(id);
         if(!deleteRes){

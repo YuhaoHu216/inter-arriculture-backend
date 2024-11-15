@@ -30,7 +30,12 @@ public enum PictureTypeEnum {
     /**
      * 竞赛图片
      */
-    COMPETITION(4,"竞赛图片");
+    COMPETITION(4,"竞赛图片"),
+
+    /**
+     * 新闻图片
+     */
+    JOURNALISM(5,"新闻图片");
 
     private Integer code;
     private String message;
@@ -45,6 +50,8 @@ public enum PictureTypeEnum {
                 return FilePathConstants.老师头像;
             case 4:
                 return FilePathConstants.比赛图片地址;
+            case 5:
+                return FilePathConstants.新闻图片;
             default:
                 return null;
         }

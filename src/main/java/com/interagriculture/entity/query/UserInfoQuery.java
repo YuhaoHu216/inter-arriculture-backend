@@ -40,6 +40,16 @@ public class UserInfoQuery implements Serializable {
      * 学习方向
      */
     private String direction;
+    private String briInfo;
+
+    public String getBriInfo() {
+        return briInfo;
+    }
+
+    public void setBriInfo(String briInfo) {
+        this.briInfo = briInfo;
+    }
+
     private Integer pageNum = 0;
     private Integer pageSize = 5;
     private String orderBy = "id desc";

@@ -1,7 +1,13 @@
 package com.interagriculture.controller;
 
+import com.interagriculture.annotation.AdminVerify;
+import com.interagriculture.common.CustomException;
+import com.interagriculture.common.Result;
 import com.interagriculture.entity.Admin;
+import com.interagriculture.entity.AdminInfo;
+import com.interagriculture.enums.ExceptionCodeEnum;
 import com.interagriculture.service.AdminService;
+import com.interagriculture.utils.ThreadLocalUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -19,7 +25,7 @@ import javax.annotation.Resource;
  * @since 2024-11-09 17:57:59
  */
 @RestController
-@RequestMapping("admin")
+@RequestMapping("/admin")
 @Slf4j
 public class AdminController {
     /**
@@ -28,62 +34,63 @@ public class AdminController {
     @Resource
     private AdminService adminService;
 
-
     /**
-     * 分页查询
-     *
-     * @param admin 筛选条件
-     * @param pageRequest      分页对象
-     * @return 查询结果
+     * 查询自己信息
+     * @return
      */
-    @GetMapping
-    public ResponseEntity<Page<Admin>> queryByPage(Admin admin, PageRequest pageRequest) {
-        return ResponseEntity.ok(this.adminService.queryByPage(admin, pageRequest));
+    @GetMapping("/findSelf")
+    public Result<Admin> findSelf()
+    {
+        Admin admin = adminService.queryByAccount(ThreadLocalUtil.get().getAccount());
+        admin.setPassword(null);
+        return Result.ok(admin);
     }
 
     /**
-     * 通过主键查询单条数据
-     *
-     * @param id 主键
-     * @return 单条数据
+     * 修改密码
+     * @param admin
+     * @return
      */
-    @GetMapping("{id}")
-    public ResponseEntity<Admin> queryById(@PathVariable("id") Integer id) {
-        return ResponseEntity.ok(this.adminService.queryById(id));
+    @PostMapping("/update")
+    @AdminVerify
+    public Result update(@RequestBody Admin admin)
+    {
+        if(admin.getId()==null){
+            throw new CustomException(ExceptionCodeEnum.ERROR_REQUEST);
+        }
+        if(admin.getPassword()==null || admin.getAccount()==null){
+            throw new CustomException(ExceptionCodeEnum.PASSWORD_NOT_NULL);
+        }
+        Admin afterUpdate = adminService.update(admin);
+        return Result.ok(afterUpdate);
     }
 
     /**
-     * 新增数据
-     *
-     * @param admin 实体
-     * @return 新增结果
+     * 删除成员
+     * @param id
+     * @return
      */
-    @PostMapping
-    public ResponseEntity<Admin> add(Admin admin) {
-        return ResponseEntity.ok(this.adminService.insert(admin));
+    @PostMapping("/delete")
+    @AdminVerify
+    public Result delete(@RequestParam Integer id)
+    {
+        adminService.deleteById(id);
+        return Result.ok();
     }
 
     /**
-     * 编辑数据
-     *
-     * @param admin 实体
-     * @return 编辑结果
+     * 添加管理员
+     * @param admin
+     * @return
      */
-    @PutMapping
-    public ResponseEntity<Admin> edit(Admin admin) {
-        return ResponseEntity.ok(this.adminService.update(admin));
+    @PostMapping("/save")
+    @AdminVerify
+    public Result save(@RequestBody Admin admin){
+      if(admin.getId()!=null){
+          throw new CustomException(ExceptionCodeEnum.ERROR_REQUEST);
+      }
+      adminService.insert(admin);
+      return Result.ok();
     }
-
-    /**
-     * 删除数据
-     *
-     * @param id 主键
-     * @return 删除是否成功
-     */
-    @DeleteMapping
-    public ResponseEntity<Boolean> deleteById(Integer id) {
-        return ResponseEntity.ok(this.adminService.deleteById(id));
-    }
-
 }
 

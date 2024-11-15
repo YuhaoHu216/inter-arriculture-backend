@@ -1,5 +1,6 @@
 package com.interagriculture.controller;
 
+import com.interagriculture.annotation.AdminVerify;
 import com.interagriculture.common.PageResult;
 import com.interagriculture.common.Result;
 import com.interagriculture.entity.Achievement;
@@ -28,6 +29,7 @@ public class AchievementController {
     private AchievementService achievementService;
 
     @GetMapping("/getAchievement")
+    @AdminVerify
     public Result<PageResult> getAchievement(@RequestBody(required = false) AchievementQuery achievementQuery) {
             PageResult pageResult = achievementService.selectByPage(achievementQuery);
             return Result.ok(pageResult);

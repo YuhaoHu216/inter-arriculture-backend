@@ -1,5 +1,6 @@
 package com.interagriculture.controller;
 
+import com.interagriculture.annotation.AdminVerify;
 import com.interagriculture.common.CustomException;
 import com.interagriculture.common.Result;
 import com.interagriculture.entity.Data;
@@ -27,6 +28,7 @@ public class AdminDataController {
      * @return
      */
     @PostMapping("/saveOrUpdate")
+    @AdminVerify
     public Result saveOrUpdate(@RequestBody Data data){
            dataService.saveOrUpdate(data);
            return Result.ok();
@@ -34,11 +36,13 @@ public class AdminDataController {
     }
 
     @GetMapping("/{dataId}")
+    @AdminVerify
     public Result<Data> getById(@PathVariable @NotNull Integer dataId){
         Data data = dataService.queryById(dataId);
         return Result.ok(data);
     }
     @PostMapping("/delete")
+    @AdminVerify
     public Result deleteById(@RequestParam @NotNull Integer dataId){
         boolean deleteRes = dataService.deleteById(dataId);
         if(!deleteRes){

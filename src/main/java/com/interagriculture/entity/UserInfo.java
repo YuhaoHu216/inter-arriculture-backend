@@ -48,7 +48,18 @@ public class UserInfo implements Serializable {
      * 学习方向
      */
     private String direction;
+    /**
+     * 简介
+     */
+    private String briInfo;
 
+    public String getBriInfo() {
+        return briInfo;
+    }
+
+    public void setBriInfo(String briInfo) {
+        this.briInfo = briInfo;
+    }
 
     public Integer getStudentId() {
         return studentId;

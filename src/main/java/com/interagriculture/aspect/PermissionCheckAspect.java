@@ -2,9 +2,11 @@ package com.interagriculture.aspect;
 
 import com.interagriculture.common.Constants;
 import com.interagriculture.common.CustomException;
+import com.interagriculture.entity.AdminInfo;
 import com.interagriculture.enums.ExceptionCodeEnum;
 import com.interagriculture.utils.CacheContainerUtil;
 import com.interagriculture.utils.StringTools;
+import com.interagriculture.utils.ThreadLocalUtil;
 import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.Signature;
 import org.aspectj.lang.annotation.Aspect;
@@ -32,9 +34,12 @@ public class PermissionCheckAspect {
             if(StringTools.isEmpty(session)){
                 throw new CustomException(ExceptionCodeEnum.LOGGING_FIRST);
             }
-            if(CacheContainerUtil.getSession(session)==null){
+            String account = CacheContainerUtil.getSession(session);
+            if(account==null){
                 throw new CustomException(ExceptionCodeEnum.ERROR_REQUEST);
             }
+            AdminInfo adminInfo = new AdminInfo(session,Integer.parseInt(account));
+            ThreadLocalUtil.set(adminInfo);
         }else {
             throw new CustomException(ExceptionCodeEnum.ERROR_REQUEST);
         }

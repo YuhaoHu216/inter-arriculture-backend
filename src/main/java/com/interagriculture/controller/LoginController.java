@@ -2,6 +2,7 @@ package com.interagriculture.controller;
 
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
+import com.interagriculture.annotation.AdminVerify;
 import com.interagriculture.common.Constants;
 import com.interagriculture.common.CustomException;
 import com.interagriculture.common.Result;
@@ -12,6 +13,7 @@ import com.interagriculture.service.AdminService;
 import com.interagriculture.utils.CacheContainerUtil;
 import com.interagriculture.utils.MD5Util;
 import com.interagriculture.utils.StringTools;
+import com.interagriculture.utils.ThreadLocalUtil;
 import com.wf.captcha.ArithmeticCaptcha;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.core.StringRedisTemplate;
@@ -61,5 +63,13 @@ public class LoginController {
         HashMap<String, String> map = new HashMap<>();
         map.put("session",session);
         return Result.ok(map);
+    }
+
+    @PostMapping("/logout")
+    @AdminVerify
+    public Result logout(){
+        CacheContainerUtil.removeSession(ThreadLocalUtil.get().getSession());
+        ThreadLocalUtil.remove();
+        return Result.ok();
     }
 }

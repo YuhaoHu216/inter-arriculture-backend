@@ -1,5 +1,6 @@
 package com.interagriculture.controller;
 
+import com.interagriculture.annotation.AdminVerify;
 import com.interagriculture.common.CustomException;
 import com.interagriculture.common.Result;
 import com.interagriculture.entity.Project;
@@ -31,12 +32,14 @@ public class AdminProjectController {
      * @return
      */
     @GetMapping("/{projectId}")
+    @AdminVerify
     public Result<Project> getById(@PathVariable @NotNull Integer projectId){
         Project project = projectService.queryById(projectId);
         return Result.ok(project);
     }
 
     @PostMapping("/delete")
+    @AdminVerify
     public Result deleteById(@RequestParam @NotNull Integer projectId){
         boolean deleteRes = projectService.deleteById(projectId);
         if(!deleteRes){

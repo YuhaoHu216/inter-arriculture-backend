@@ -3,6 +3,7 @@ package com.interagriculture.service.impl;
 import com.interagriculture.common.Constants;
 import com.interagriculture.common.CustomException;
 import com.interagriculture.entity.Admin;
+import com.interagriculture.entity.AdminInfo;
 import com.interagriculture.entity.dto.LoginDto;
 import com.interagriculture.enums.ExceptionCodeEnum;
 import com.interagriculture.mapper.AdminMapper;
@@ -63,6 +64,10 @@ public class AdminServiceImpl implements AdminService {
      */
     @Override
     public Admin insert(Admin admin) {
+        if(adminMapper.queryByAccount(admin.getAccount())!=null){
+            throw new CustomException(ExceptionCodeEnum.USER_HAVE_EXIST);
+        }
+        admin.setPassword(MD5Util.encrypt(admin.getPassword()));
         this.adminMapper.insert(admin);
         return admin;
     }
@@ -75,6 +80,7 @@ public class AdminServiceImpl implements AdminService {
      */
     @Override
     public Admin update(Admin admin) {
+        admin.setPassword(MD5Util.encrypt(admin.getPassword()));
         this.adminMapper.update(admin);
         return this.queryById(admin.getId());
     }
@@ -112,7 +118,7 @@ public class AdminServiceImpl implements AdminService {
             if(StringTools.isEmpty(loginDto.getAccount())||StringTools.isEmpty(loginDto.getPassword())) {
                 throw new CustomException(ExceptionCodeEnum.ERROR_REQUEST);
             }
-            Admin admin = adminMapper.queryByAccount(loginDto.getAccount());
+            Admin admin = adminMapper.queryByAccount(Integer.valueOf(loginDto.getAccount()));
             if(admin==null){
                 throw new CustomException(ExceptionCodeEnum.ERROR_LOGIN);
             }
@@ -126,5 +132,11 @@ public class AdminServiceImpl implements AdminService {
         String session = MD5Util.encrypt(loginDto.getAccount() + RandomStringUtils.random(Constants.随机字符位数, true, true));
         CacheContainerUtil.putSession(session,loginDto.getAccount());
         return session;
+    }
+
+    @Override
+    public Admin queryByAccount(Integer account) {
+        Admin admin = adminMapper.queryByAccount(account);
+        return admin;
     }
 }

@@ -52,17 +52,34 @@ teacher_idteacher_nametitleessential_infopicture
                 and teacher_id = #{teacherId}
             </if>
             <if test="teacherName != null and teacherName != ''">
-                and teacher_name = #{teacherName}
+                and teacher_name like concat('%',#{teacherName},'%')
             </if>
             <if test="title != null and title != ''">
-                and title = #{title}
+                and title like concat('%',#{title},'%')
             </if>
             <if test="essentialInfo != null and essentialInfo != ''">
-                and essential_info = #{essentialInfo}
+                and essential_info like concat('%',#{essentialInfo},'%')
             </if>
-            <if test="picture != null and picture != ''">
-                and picture = #{picture}
+        </where>
+    </select>
+    <select id="queryAllByPage" resultType="com.interagriculture.entity.TeacherInfo"
+            parameterType="com.interagriculture.entity.query.TeacherInfoQuery">
+        select
+teacher_id,teacher_name,title,essential_info,picture
+        from teacher_info
+        <where>
+            <if test="teacherId != null">
+                and teacher_id = #{teacherId}
             </if>
+            <if test="teacherName != null and teacherName != ''">
+                and teacher_name like concat('%',#{teacherName},'%')
+            </if>
+            <if test="title != null and title != ''">
+                and title like concat('%',#{title},'%')
+            </if>
+           <if test="essentialInfo != null and essentialInfo != ''">
+               and essential_info like concat('%',#{essentialInfo},'%')
+           </if>
         </where>
     </select>
 

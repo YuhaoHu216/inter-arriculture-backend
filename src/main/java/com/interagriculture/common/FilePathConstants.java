@@ -13,4 +13,5 @@ public class FilePathConstants {
     public static final String 比赛图片地址 = "competition\\";
     public static final String 图片后缀 = ".png";
     public static final String 老师头像 = "teacher\\";
+    public static final String 新闻图片 = "journalism\\";
 }

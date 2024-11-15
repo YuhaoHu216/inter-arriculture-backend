@@ -90,10 +90,10 @@ public class CompetitionServiceImpl implements CompetitionService {
      */
     @Override
     public PageResult findCompetitionInfo(CompetitionQuery competitionQuery) {
-        if(competitionQuery.getPageNum()!=null && competitionQuery.getPageSize()!=null){
+        if(competitionQuery!=null && competitionQuery.getPageNum()!=null && competitionQuery.getPageSize()!=null){
             PageHelper.startPage(competitionQuery.getPageNum(),competitionQuery.getPageSize());
         }
-        if(!StringTools.isEmpty(competitionQuery.getOrderBy())){
+        if(competitionQuery!=null && !StringTools.isEmpty(competitionQuery.getOrderBy())){
             PageHelper.orderBy(competitionQuery.getOrderBy());
         }
         List<Competition> competitions = competitionMapper.selectByPage(competitionQuery);

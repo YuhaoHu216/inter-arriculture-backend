@@ -114,6 +114,7 @@ student_id,name,specialty,email,qq,picture,blog,direction
                 <if test="picture!=null and picture!=''">picture,</if>
                 <if test="blog!=null and blog!=''">blog,</if>
                 <if test="direction!=null and direction!=''">direction,</if>
+                <if test="briInfo!=null and briInfo!=''">bri_info,</if>
             </trim>
             <trim prefix="values (" suffix=")" suffixOverrides=",">
                 <if test="id!=null">#{id},</if>
@@ -125,6 +126,7 @@ student_id,name,specialty,email,qq,picture,blog,direction
                 <if test="picture!=null and picture!=''">#{picture},</if>
                 <if test="blog!=null and blog!=''">#{blog},</if>
                 <if test="direction!=null and direction!=''">#{direction},</if>
+                <if test="briInfo!=null and briInfo!=''">#{briInfo},</if>
             </trim>
         on duplicate key update
         <trim prefix="" suffix="" suffixOverrides=",">
@@ -137,6 +139,7 @@ student_id,name,specialty,email,qq,picture,blog,direction
             <if test="blog!=null and blog!=''">blog=values(blog),</if>
             <if test="picture!=null and picture!=''">picture=values(picture),</if>
             <if test="direction!=null and direction!=''">direction=values(direction),</if>
+            <if test="briInfo!=null and briInfo!=''">bri_info=values(bri_info),</if>
         </trim>
     </insert>
 
@@ -182,6 +185,9 @@ name = values(name)specialty = values(specialty)email = values(email)qq = values
             </if>
             <if test="direction != null and direction != ''">
                 direction = #{direction},
+            </if>
+            <if test="briInfo != null and briInfo != ''">
+                bri_info = #{briInfo},
             </if>
         </set>
         where user_id = #{userId}

@@ -16,7 +16,6 @@ import java.util.concurrent.TimeUnit;
 public class CacheContainerUtil {
      private static Cache<String, String> cacheContainerCheckCode;
      private static Cache<String,String> cacheContainerSession;
-     private static Cache<String, MultipartFile> cacheContainerPicture;
 
      public static void putCheckCode(String key,String value){
           cacheContainerCheckCode.put(key,value);
@@ -38,15 +37,6 @@ public class CacheContainerUtil {
           return cacheContainerSession.getIfPresent(key);
      }
 
-     public static void putFile(String key,MultipartFile file){
-          cacheContainerPicture.put(key,file);
-     }
-     public static void removeFile(String key){
-          cacheContainerPicture.invalidate(key);
-     }
-     public static MultipartFile getFile(String key){
-          return cacheContainerPicture.getIfPresent(key);
-     }
      public static boolean isEmpty(String key){
           if(cacheContainerSession.getIfPresent(key)==null){
                return true;
@@ -61,10 +51,6 @@ public class CacheContainerUtil {
           }
           if(cacheContainerCheckCode == null){
                cacheContainerCheckCode =
-                       CacheBuilder.newBuilder().expireAfterWrite(Constants.一分钟*5, TimeUnit.MINUTES).build();
-          }
-          if(cacheContainerPicture == null){
-               cacheContainerPicture =
                        CacheBuilder.newBuilder().expireAfterWrite(Constants.一分钟*5, TimeUnit.MINUTES).build();
           }
      }
