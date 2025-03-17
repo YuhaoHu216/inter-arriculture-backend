@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.interagriculture.mapper.JournalismMainMapper">
+
+    <resultMap type="com.interagriculture.entity.JournalismMain" id="JournalismMainMap">
+        <result property="id" column="id" jdbcType="INTEGER"/>
+        <result property="journalismId" column="journalism_id" jdbcType="INTEGER"/>
+        <result property="mainBody" column="main_body" jdbcType="VARCHAR"/>
+        <result property="picture" column="picture" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <!--查询单个-->
+    <select id="queryById" resultMap="JournalismMainMap">
+        select
+idjournalism_idmain_bodypicture
+        from journalism_main
+        where id = #{id}
+    </select>
+
+    <!--查询指定行数据-->
+    <select id="queryAllByLimit" resultMap="JournalismMainMap">
+        select
+idjournalism_idmain_bodypicture
+        from journalism_main
+        <where>
+            <if test="id != null">
+                and id = #{id}
+            </if>
+            <if test="journalismId != null">
+                and journalism_id = #{journalismId}
+            </if>
+            <if test="mainBody != null and mainBody != ''">
+                and main_body = #{mainBody}
+            </if>
+            <if test="picture != null and picture != ''">
+                and picture = #{picture}
+            </if>
+        </where>
+        limit #{pageable.offset}, #{pageable.pageSize}
+    </select>
+
+    <!--统计总行数-->
+    <select id="count" resultType="java.lang.Long">
+        select count(1)
+        from journalism_main
+        <where>
+            <if test="id != null">
+                and id = #{id}
+            </if>
+            <if test="journalismId != null">
+                and journalism_id = #{journalismId}
+            </if>
+            <if test="mainBody != null and mainBody != ''">
+                and main_body = #{mainBody}
+            </if>
+            <if test="picture != null and picture != ''">
+                and picture = #{picture}
+            </if>
+        </where>
+    </select>
+
+    <!--新增所有列-->
+    <insert id="insert" keyProperty="id" useGeneratedKeys="true">
+        insert into journalism_main(journalism_idmain_bodypicture)
+        values (#{journalismId}#{mainBody}#{picture})
+    </insert>
+
+    <insert id="insertBatch" keyProperty="id" useGeneratedKeys="true">
+        insert into journalism_main(journalism_idmain_bodypicture)
+        values
+        <foreach collection="entities" item="entity" separator=",">
+        (#{entity.journalismId}#{entity.mainBody}#{entity.picture})
+        </foreach>
+    </insert>
+
+    <insert id="insertOrUpdateBatch" keyProperty="id" useGeneratedKeys="true">
+        insert into journalism_main(journalism_idmain_bodypicture)
+        values
+        <foreach collection="entities" item="entity" separator=",">
+            (#{entity.journalismId}#{entity.mainBody}#{entity.picture})
+        </foreach>
+        on duplicate key update
+journalism_id = values(journalism_id)main_body = values(main_body)picture = values(picture)
+    </insert>
+    <insert id="insertOrUpdate" parameterType="com.interagriculture.entity.JournalismMain" keyProperty="id" useGeneratedKeys="true">
+        insert into journalism_main
+            <trim prefix="(" suffix=")" suffixOverrides=",">
+                <if test="id != null">id,</if>
+                <if test="journalismId != null">journalism_id,</if>
+                <if test="mainBody != null and mainBody != ''">main_body,</if>
+                <if test="picture != null and picture != ''">picture,</if>
+            </trim>
+            <trim prefix="values (" suffix=")" suffixOverrides=",">
+                <if test="id != null">#{id},</if>
+                <if test="journalismId != null">#{journalismId},</if>
+                <if test="mainBody != null and mainBody != ''">#{mainBody},</if>
+                <if test="picture != null and picture != ''">#{picture},</if>
+            </trim>
+        on duplicate key update
+            <trim suffixOverrides=",">
+                <if test="journalismId != null">journalism_id = values(journalism_id),</if>
+                <if test="mainBody != null and mainBody != ''">main_body = values(main_body),</if>
+                <if test="picture != null and picture != ''">picture = values(picture),</if>
+            </trim>
+    </insert>
+
+    <!--通过主键修改数据-->
+    <update id="update">
+        update journalism_main
+        <set>
+            <if test="journalismId != null">
+                journalism_id = #{journalismId},
+            </if>
+            <if test="mainBody != null and mainBody != ''">
+                main_body = #{mainBody},
+            </if>
+            <if test="picture != null and picture != ''">
+                picture = #{picture},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <!--通过主键删除-->
+    <delete id="deleteById">
+        delete from journalism_main where id = #{id}
+    </delete>
+
+</mapper>
+

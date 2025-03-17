@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.interagriculture.mapper.TeacherInfoMapper">
+
+    <resultMap type="com.interagriculture.entity.TeacherInfo" id="TeacherInfoMap">
+        <result property="teacherId" column="teacher_id" jdbcType="INTEGER"/>
+        <result property="teacherName" column="teacher_name" jdbcType="VARCHAR"/>
+        <result property="title" column="title" jdbcType="VARCHAR"/>
+        <result property="essentialInfo" column="essential_info" jdbcType="VARCHAR"/>
+        <result property="picture" column="picture" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <!--查询单个-->
+    <select id="queryById" resultMap="TeacherInfoMap">
+        select
+teacher_id,teacher_name,title,essential_info,picture
+        from teacher_info
+        where teacher_id = #{teacherId}
+    </select>
+
+    <!--查询指定行数据-->
+    <select id="queryAllByLimit" resultMap="TeacherInfoMap">
+        select
+teacher_idteacher_nametitleessential_infopicture
+        from teacher_info
+        <where>
+            <if test="teacherId != null">
+                and teacher_id = #{teacherId}
+            </if>
+            <if test="teacherName != null and teacherName != ''">
+                and teacher_name = #{teacherName}
+            </if>
+            <if test="title != null and title != ''">
+                and title = #{title}
+            </if>
+            <if test="essentialInfo != null and essentialInfo != ''">
+                and essential_info = #{essentialInfo}
+            </if>
+            <if test="picture != null and picture != ''">
+                and picture = #{picture}
+            </if>
+        </where>
+        limit #{pageable.offset}, #{pageable.pageSize}
+    </select>
+
+    <!--统计总行数-->
+    <select id="count" resultType="java.lang.Long">
+        select count(1)
+        from teacher_info
+        <where>
+            <if test="teacherId != null">
+                and teacher_id = #{teacherId}
+            </if>
+            <if test="teacherName != null and teacherName != ''">
+                and teacher_name like concat('%',#{teacherName},'%')
+            </if>
+            <if test="title != null and title != ''">
+                and title like concat('%',#{title},'%')
+            </if>
+            <if test="essentialInfo != null and essentialInfo != ''">
+                and essential_info like concat('%',#{essentialInfo},'%')
+            </if>
+        </where>
+    </select>
+    <select id="queryAllByPage" resultType="com.interagriculture.entity.TeacherInfo"
+            parameterType="com.interagriculture.entity.query.TeacherInfoQuery">
+        select
+teacher_id,teacher_name,title,essential_info,picture
+        from teacher_info
+        <where>
+            <if test="teacherId != null">
+                and teacher_id = #{teacherId}
+            </if>
+            <if test="teacherName != null and teacherName != ''">
+                and teacher_name like concat('%',#{teacherName},'%')
+            </if>
+            <if test="title != null and title != ''">
+                and title like concat('%',#{title},'%')
+            </if>
+           <if test="essentialInfo != null and essentialInfo != ''">
+               and essential_info like concat('%',#{essentialInfo},'%')
+           </if>
+        </where>
+    </select>
+
+    <!--新增所有列-->
+    <insert id="insert" keyProperty="teacherId" useGeneratedKeys="true">
+        insert into teacher_info
+            <trim prefix="(" suffix=")" suffixOverrides=",">
+                <if test="teacherName != null">teacher_name,</if>
+                <if test="title != null">title,</if>
+                <if test="essentialInfo != null">essential_info,</if>
+                <if test="picture != null">picture,</if>
+            </trim>
+            <trim prefix="values (" suffix=")" suffixOverrides=",">
+                <if test="teacherName != null">#{teacherName},</if>
+                <if test="title != null">#{title},</if>
+                <if test="essentialInfo != null">#{essentialInfo},</if>
+                <if test="picture != null">#{picture},</if>
+            </trim>
+    </insert>
+
+    <insert id="insertBatch" keyProperty="teacherId" useGeneratedKeys="true">
+        insert into teacher_info(teacher_nametitleessential_infopicture)
+        values
+        <foreach collection="entities" item="entity" separator=",">
+        (#{entity.teacherName}#{entity.title}#{entity.essentialInfo}#{entity.picture})
+        </foreach>
+    </insert>
+
+    <insert id="insertOrUpdateBatch" keyProperty="teacherId" useGeneratedKeys="true">
+        insert into teacher_info(teacher_nametitleessential_infopicture)
+        values
+        <foreach collection="entities" item="entity" separator=",">
+            (#{entity.teacherName}#{entity.title}#{entity.essentialInfo}#{entity.picture})
+        </foreach>
+        on duplicate key update
+teacher_name = values(teacher_name)title = values(title)essential_info = values(essential_info)picture = values(picture)
+    </insert>
+    <insert id="insertOrUpdate" parameterType="com.interagriculture.entity.TeacherInfo">
+        insert into teacher_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="teacherId != null">teacher_id,</if>
+            <if test="teacherName != null">teacher_name,</if>
+            <if test="title != null">title,</if>
+            <if test="essentialInfo != null">essential_info,</if>
+            <if test="picture != null">picture,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="teacherId != null">#{teacherId},</if>
+            <if test="teacherName != null">#{teacherName},</if>
+            <if test="title != null">#{title},</if>
+            <if test="essentialInfo != null">#{essentialInfo},</if>
+            <if test="picture != null">#{picture},</if>
+        </trim>
+        on duplicate key update
+        <trim suffixOverrides=",">
+            <if test="teacherName != null">teacher_name = #{teacherName},</if>
+            <if test="title != null">title = #{title},</if>
+            <if test="essentialInfo != null">essential_info = #{essentialInfo},</if>
+            <if test="picture != null">picture = #{picture},</if>
+        </trim>
+    </insert>
+
+    <!--通过主键修改数据-->
+    <update id="update">
+        update teacher_info
+        <set>
+            <if test="teacherName != null and teacherName != ''">
+                teacher_name = #{teacherName},
+            </if>
+            <if test="title != null and title != ''">
+                title = #{title},
+            </if>
+            <if test="essentialInfo != null and essentialInfo != ''">
+                essential_info = #{essentialInfo},
+            </if>
+            <if test="picture != null and picture != ''">
+                picture = #{picture},
+            </if>
+        </set>
+        where teacher_id = #{teacherId}
+    </update>
+
+    <!--通过主键删除-->
+    <delete id="deleteById">
+        delete from teacher_info where teacher_id = #{teacherId}
+    </delete>
+
+</mapper>
+

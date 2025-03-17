@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.interagriculture.mapper.JournalismMapper">
+
+    <resultMap type="com.interagriculture.entity.Journalism" id="JournalismMap">
+        <result property="id" column="id" jdbcType="INTEGER"/>
+        <result property="title" column="title" jdbcType="VARCHAR"/>
+        <result property="time" column="time" jdbcType="TIMESTAMP"/>
+        <result property="label" column="label" jdbcType="VARCHAR"/>
+        <result property="uploader" column="uploader" jdbcType="INTEGER"/>
+    </resultMap>
+
+    <!--查询单个-->
+    <select id="queryById" resultMap="JournalismMap">
+        select
+id,title,time,label,uploader
+        from journalism
+        where id = #{id}
+    </select>
+
+    <!--查询指定行数据-->
+    <select id="queryAllByLimit" resultMap="JournalismMap">
+        select
+idtitletimelabeluploader
+        from journalism
+        <where>
+            <if test="id != null">
+                and id = #{id}
+            </if>
+            <if test="title != null and title != ''">
+                and title = #{title}
+            </if>
+            <if test="time != null">
+                and time = #{time}
+            </if>
+            <if test="label != null and label != ''">
+                and label = #{label}
+            </if>
+            <if test="uploader != null">
+                and uploader = #{uploader}
+            </if>
+        </where>
+        limit #{pageable.offset}, #{pageable.pageSize}
+    </select>
+
+    <!--统计总行数-->
+    <select id="count" resultType="java.lang.Long">
+        select count(1)
+        from journalism
+        <where>
+            <if test="id != null">
+                and id = #{id}
+            </if>
+            <if test="title != null and title != ''">
+                and title = #{title}
+            </if>
+            <if test="time != null">
+                and time = #{time}
+            </if>
+            <if test="label != null and label != ''">
+                and label = #{label}
+            </if>
+            <if test="uploader != null">
+                and uploader = #{uploader}
+            </if>
+        </where>
+    </select>
+    <select id="queryAllByPage" resultType="com.interagriculture.entity.vo.JournalismVO">
+        SELECT jm.*,
+               (SELECT picture
+                FROM journalism_main jn
+                WHERE jm.id = jn.journalism_id
+                ORDER BY jn.id ASC
+                LIMIT 1) AS picture
+        FROM journalism jm;
+
+    </select>
+
+
+    <!--新增所有列-->
+    <insert id="insert" keyProperty="id" useGeneratedKeys="true">
+        insert into journalism(titletimelabeluploader)
+        values (#{title}#{time}#{label}#{uploader})
+    </insert>
+
+    <insert id="insertBatch" keyProperty="id" useGeneratedKeys="true">
+        insert into journalism(titletimelabeluploader)
+        values
+        <foreach collection="entities" item="entity" separator=",">
+        (#{entity.title}#{entity.time}#{entity.label}#{entity.uploader})
+        </foreach>
+    </insert>
+
+    <insert id="insertOrUpdateBatch" keyProperty="id" useGeneratedKeys="true">
+        insert into journalism(titletimelabeluploader)
+        values
+        <foreach collection="entities" item="entity" separator=",">
+            (#{entity.title}#{entity.time}#{entity.label}#{entity.uploader})
+        </foreach>
+        on duplicate key update
+title = values(title)time = values(time)label = values(label)uploader = values(uploader)
+    </insert>
+    <insert id="insertOrUpdate" parameterType="com.interagriculture.entity.Journalism" keyProperty="id" useGeneratedKeys="true">
+        insert into journalism
+            <trim prefix="(" suffix=")" suffixOverrides=",">
+                <if test="id != null">id,</if>
+                <if test="title != null and title != ''">title,</if>
+                <if test="time != null">time,</if>
+                <if test="label != null and label != ''">label,</if>
+                <if test="uploader != null">uploader,</if>
+            </trim>
+            <trim prefix="values (" suffix=")" suffixOverrides=",">
+                <if test="id != null">#{id},</if>
+                <if test="title != null and title != ''">#{title},</if>
+                <if test="time != null">#{time},</if>
+                <if test="label != null and label != ''">#{label},</if>
+                <if test="uploader != null">#{uploader},</if>
+            </trim>
+        on duplicate key update
+            <trim suffixOverrides=",">
+                <if test="title != null and title != ''">title = values(title),</if>
+                <if test="time != null">time = values(time),</if>
+                <if test="label != null and label != ''">label = values(label),</if>
+                <if test="uploader != null">uploader = values(uploader),</if>
+            </trim>
+    </insert>
+
+    <!--通过主键修改数据-->
+    <update id="update">
+        update journalism
+        <set>
+            <if test="title != null and title != ''">
+                title = #{title},
+            </if>
+            <if test="time != null">
+                time = #{time},
+            </if>
+            <if test="label != null and label != ''">
+                label = #{label},
+            </if>
+            <if test="uploader != null">
+                uploader = #{uploader},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <!--通过主键删除-->
+    <delete id="deleteById">
+        delete from journalism where id = #{id}
+    </delete>
+
+</mapper>
+

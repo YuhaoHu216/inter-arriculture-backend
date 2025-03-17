@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.interagriculture.mapper.CompetitionMapper">
+
+    <resultMap type="com.interagriculture.entity.Competition" id="CompetitionMap">
+        <result property="id" column="id" jdbcType="INTEGER"/>
+        <result property="competitionName" column="competition_name" jdbcType="VARCHAR"/>
+        <result property="achievement" column="achievement" jdbcType="VARCHAR"/>
+        <result property="participant" column="participant" jdbcType="VARCHAR"/>
+        <result property="attendTime" column="attend_time" jdbcType="VARCHAR"/>
+        <result property="picture" column="picture" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <!--查询单个-->
+    <select id="queryById" resultMap="CompetitionMap">
+        select
+id,competition_name,achievement,participant,attend_time,picture
+        from competition
+        where id = #{id}
+    </select>
+
+    <!--查询指定行数据-->
+    <select id="queryAllByLimit" resultMap="CompetitionMap">
+        select
+idcompetition_nameachievementparticipantattend_timepicture
+        from competition
+        <where>
+            <if test="id != null">
+                and id = #{id}
+            </if>
+            <if test="competitionName != null and competitionName != ''">
+                and competition_name = #{competitionName}
+            </if>
+            <if test="achievement != null and achievement != ''">
+                and achievement = #{achievement}
+            </if>
+            <if test="participant != null and participant != ''">
+                and participant = #{participant}
+            </if>
+            <if test="attendTime != null and attendTime != ''">
+                and attend_time = #{attendTime}
+            </if>
+            <if test="picture != null and picture != ''">
+                and picture = #{picture}
+            </if>
+        </where>
+        limit #{pageable.offset}, #{pageable.pageSize}
+    </select>
+
+    <!--统计总行数-->
+    <select id="count" resultType="java.lang.Long">
+        select count(1)
+        from competition
+        <where>
+            <if test="id != null">
+                and id = #{id}
+            </if>
+            <if test="competitionName != null and competitionName != ''">
+                and competition_name like concat('%',#{competitionName},'%')
+            </if>
+            <if test="achievement != null and achievement != ''">
+                and achievement like concat('%',#{achievement},'%')
+            </if>
+            <if test="participant != null and participant != ''">
+                and participant like concat('%',#{participant},'%')
+            </if>
+            <if test="attendTime != null and attendTime != ''">
+                and attend_time like concat('%',#{attendTime},'%')
+            </if>
+        </where>
+    </select>
+    <select id="selectByPage" resultType="com.interagriculture.entity.Competition"
+            parameterType="com.interagriculture.entity.query.CompetitionQuery">
+        select id,competition_name,achievement,participant,attend_time,picture
+        from competition
+        <where>
+            <if test="competitionName != null and competitionName != ''">and competition_name like concat('%',#{competitionName},'%')</if>
+            <if test="achievement != null and achievement != ''">and achievement  like concat('%',#{achievement},'%')</if>
+            <if test="participant != null and participant != ''">and participant  like concat('%',#{participant},'%')</if>
+            <if test="attendTime != null and attendTime != ''">and attend_time  like concat('%',#{attendTime},'%')</if>
+        </where>
+
+    </select>
+
+    <!--新增所有列-->
+    <insert id="insert" keyProperty="id" useGeneratedKeys="true">
+        insert into competition(competition_nameachievementparticipantattend_timepicture)
+        values (#{competitionName}#{achievement}#{participant}#{attendTime}#{picture})
+    </insert>
+
+    <insert id="insertBatch" keyProperty="id" useGeneratedKeys="true">
+        insert into competition(competition_nameachievementparticipantattend_timepicture)
+        values
+        <foreach collection="entities" item="entity" separator=",">
+        (#{entity.competitionName}#{entity.achievement}#{entity.participant}#{entity.attendTime}#{entity.picture})
+        </foreach>
+    </insert>
+
+    <insert id="insertOrUpdateBatch" keyProperty="id" useGeneratedKeys="true">
+        insert into competition(competition_nameachievementparticipantattend_timepicture)
+        values
+        <foreach collection="entities" item="entity" separator=",">
+            (#{entity.competitionName}#{entity.achievement}#{entity.participant}#{entity.attendTime}#{entity.picture})
+        </foreach>
+        on duplicate key update
+competition_name = values(competition_name)achievement = values(achievement)participant = values(participant)attend_time = values(attend_time)picture = values(picture)
+    </insert>
+    <insert id="insertOrUpdate" parameterType="com.interagriculture.entity.Competition">
+        insert into competition
+            <trim prefix="(" suffix=")" suffixOverrides=",">
+                <if test="id != null">id,</if>
+                <if test="competitionName != null and competitionName != ''">competition_name,</if>
+                <if test="achievement != null and achievement != ''">achievement,</if>
+                <if test="participant != null and participant != ''">participant,</if>
+                <if test="attendTime != null and attendTime != ''">attend_time,</if>
+                <if test="picture != null and picture != ''">picture,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="competitionName != null and competitionName != ''">#{competitionName},</if>
+            <if test="achievement != null and achievement != ''">#{achievement},</if>
+            <if test="participant != null and participant != ''">#{participant},</if>
+            <if test="attendTime != null and attendTime != ''">#{attendTime},</if>
+            <if test="picture != null and picture != ''">#{picture},</if>
+        </trim>
+        on duplicate key update
+        <trim suffixOverrides=",">
+            <if test="competitionName != null and competitionName != ''">competition_name = values(competition_name),</if>
+            <if test="achievement != null and achievement != ''">achievement = values(achievement),</if>
+            <if test="participant != null and participant != ''">participant = values(participant),</if>
+            <if test="attendTime != null and attendTime != ''">attend_time = values(attend_time),</if>
+            <if test="picture != null and picture != ''">picture = values(picture),</if>
+        </trim>
+    </insert>
+
+    <!--通过主键修改数据-->
+    <update id="update">
+        update competition
+        <set>
+            <if test="competitionName != null and competitionName != ''">
+                competition_name = #{competitionName},
+            </if>
+            <if test="achievement != null and achievement != ''">
+                achievement = #{achievement},
+            </if>
+            <if test="participant != null and participant != ''">
+                participant = #{participant},
+            </if>
+            <if test="attendTime != null and attendTime != ''">
+                attend_time = #{attendTime},
+            </if>
+            <if test="picture != null and picture != ''">
+                picture = #{picture},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <!--通过主键删除-->
+    <delete id="deleteById">
+        delete from competition where id = #{id}
+    </delete>
+
+</mapper>
+

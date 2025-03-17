@@ -26,13 +26,15 @@ public class WebMvcConfig implements WebMvcConfigurer {
 
     }
 
+
+
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/**")
-                .allowCredentials(true)
-                .allowedOrigins("http://localhost:8080")
-                .allowedMethods("POST","GET")
+                .allowedOrigins("*")
+                .allowedMethods("GET", "POST", "PUT", "DELETE")
                 .allowedHeaders("*");
+                //.allowCredentials(true);// 允许携带凭证（如Cookie）
     }
 
 }

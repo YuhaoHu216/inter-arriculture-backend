@@ -29,6 +29,11 @@
         <prudent>false</prudent>
     </appender>
 
+    <logger name="org.springframework.boot.autoconfigure.logging.ConditionEvaluationReportLoggingListener"
+            level="error"></logger>
+    <logger name="com.zaxxer.hikari" level="info"></logger>
+    <logger name="com.interagriculture.controller" level="info"></logger>
+
     <root level="${log.root.level}">
         <appender-ref ref="stdout"/>
         <appender-ref ref="file"/>

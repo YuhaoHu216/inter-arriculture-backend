@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.interagriculture.mapper.ProjectMapper">
+
+    <resultMap type="com.interagriculture.entity.Project" id="ProjectMap">
+        <result property="projectId" column="project_id" jdbcType="INTEGER"/>
+        <result property="projectName" column="project_name" jdbcType="VARCHAR"/>
+        <result property="mainPeople" column="main_people" jdbcType="VARCHAR"/>
+        <result property="member" column="member" jdbcType="VARCHAR"/>
+        <result property="startTime" column="start_time" jdbcType="TIMESTAMP"/>
+        <result property="status" column="status" jdbcType="INTEGER"/>
+        <result property="endTime" column="end_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <!--查询单个-->
+    <select id="queryById" resultMap="ProjectMap">
+        select
+project_id,project_name,main_people,member,start_time,status,end_time
+        from project
+        where project_id = #{projectId}
+    </select>
+
+    <!--查询指定行数据-->
+    <select id="queryAllByLimit" resultMap="ProjectMap">
+        select
+project_idproject_namemain_peoplememberstart_timestatusend_time
+        from project
+        <where>
+            <if test="projectId != null">
+                and project_id = #{projectId}
+            </if>
+            <if test="projectName != null and projectName != ''">
+                and project_name = #{projectName}
+            </if>
+            <if test="mainPeople != null and mainPeople != ''">
+                and main_people = #{mainPeople}
+            </if>
+            <if test="member != null and member != ''">
+                and member = #{member}
+            </if>
+            <if test="startTime != null">
+                and start_time = #{startTime}
+            </if>
+            <if test="status != null">
+                and status = #{status}
+            </if>
+            <if test="endTime != null">
+                and end_time = #{endTime}
+            </if>
+        </where>
+        limit #{pageable.offset}, #{pageable.pageSize}
+    </select>
+
+    <!--统计总行数-->
+    <select id="count" resultType="java.lang.Long">
+        select count(1)
+        from project
+        <where>
+            <if test="projectId != null">
+                and project_id = #{projectId}
+            </if>
+            <if test="projectName != null and projectName != ''">
+                and project_name = #{projectName}
+            </if>
+            <if test="mainPeople != null and mainPeople != ''">
+                and main_people like concat('%',#{mainPeople},'%')
+            </if>
+            <if test="member != null and member != ''">
+                and member like concat('%',#{member},'%')
+            </if>
+            <if test="startTime != null">
+                and start_time &gt;= #{startTime}
+            </if>
+            <if test="status != null">
+                and status = #{status}
+            </if>
+            <if test="endTime != null">
+                and end_time &lt;= #{endTime}
+            </if>
+        </where>
+    </select>
+    <select id="selectByPage" resultType="com.interagriculture.entity.Project"
+            parameterType="com.interagriculture.entity.query.ProjectQuery">
+        select
+project_id,project_name,main_people,member,start_time,status,end_time
+        from project
+        <where>
+            <if test="projectId != null">
+                and project_id = #{projectId}
+            </if>
+            <if test="projectName != null and projectName != ''">
+                and project_name = #{projectName}
+            </if>
+            <if test="mainPeople != null and mainPeople != ''">
+                and main_people like concat('%',#{mainPeople},'%')
+            </if>
+            <if test="member != null and member != ''">
+                and member like concat('%',#{member},'%')
+            </if>
+            <if test="startTime != null">
+                and start_time &gt;= #{startTime}
+            </if>
+            <if test="status != null">
+                and status = #{status}
+            </if>
+            <if test="endTime != null">
+                and end_time &lt;= #{endTime}
+            </if>
+        </where>
+    </select>
+
+    <!--新增所有列-->
+    <insert id="insert" keyProperty="projectId" useGeneratedKeys="true">
+        insert into project(project_namemain_peoplememberstart_timestatusend_time)
+        values (#{projectName}#{mainPeople}#{member}#{startTime}#{status}#{endTime})
+    </insert>
+
+    <insert id="insertBatch" keyProperty="projectId" useGeneratedKeys="true">
+        insert into project(project_namemain_peoplememberstart_timestatusend_time)
+        values
+        <foreach collection="entities" item="entity" separator=",">
+        (#{entity.projectName}#{entity.mainPeople}#{entity.member}#{entity.startTime}#{entity.status}#{entity.endTime})
+        </foreach>
+    </insert>
+
+    <insert id="insertOrUpdateBatch" keyProperty="projectId" useGeneratedKeys="true">
+        insert into project(project_namemain_peoplememberstart_timestatusend_time)
+        values
+        <foreach collection="entities" item="entity" separator=",">
+            (#{entity.projectName}#{entity.mainPeople}#{entity.member}#{entity.startTime}#{entity.status}#{entity.endTime})
+        </foreach>
+        on duplicate key update
+project_name = values(project_name)main_people = values(main_people)member = values(member)start_time = values(start_time)status = values(status)end_time = values(end_time)
+    </insert>
+    <insert id="insertOrUpdate" parameterType="com.interagriculture.entity.Project">
+        insert into project
+            <trim prefix="(" suffix=")" suffixOverrides=",">
+                <if test="projectId != null">project_id,</if>
+                <if test="projectName != null and projectName != ''">project_name,</if>
+                <if test="mainPeople != null and mainPeople != ''">main_people,</if>
+                <if test="member != null and member != ''">member,</if>
+                <if test="startTime != null">start_time,</if>
+                <if test="status != null">status,</if>
+                <if test="endTime != null">end_time,</if>
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="projectId != null">#{projectId},</if>
+            <if test="projectName != null and projectName != ''">#{projectName},</if>
+            <if test="mainPeople != null and mainPeople != ''">#{mainPeople},</if>
+            <if test="member != null and member != ''">#{member},</if>
+            <if test="startTime != null">#{startTime},</if>
+            <if test="status != null">#{status},</if>
+            <if test="endTime != null">#{endTime},</if>
+        </trim>
+        on duplicate key update
+        <trim suffixOverrides=",">
+            <if test="projectName != null and projectName != ''">project_name = values(project_name),</if>
+            <if test="mainPeople != null and mainPeople != ''">main_people = values(main_people),</if>
+            <if test="member != null and member != ''">member = values(member),</if>
+            <if test="startTime != null">start_time = values(start_time),</if>
+            <if test="status != null">status = values(status),</if>
+            <if test="endTime != null">end_time = values(end_time),</if>
+        </trim>
+    </insert>
+
+    <!--通过主键修改数据-->
+    <update id="update">
+        update project
+        <set>
+            <if test="projectName != null and projectName != ''">
+                project_name = #{projectName},
+            </if>
+            <if test="mainPeople != null and mainPeople != ''">
+                main_people = #{mainPeople},
+            </if>
+            <if test="member != null and member != ''">
+                member = #{member},
+            </if>
+            <if test="startTime != null">
+                start_time = #{startTime},
+            </if>
+            <if test="status != null">
+                status = #{status},
+            </if>
+            <if test="endTime != null">
+                end_time = #{endTime},
+            </if>
+        </set>
+        where project_id = #{projectId}
+    </update>
+
+    <!--通过主键删除-->
+    <delete id="deleteById">
+        delete from project where project_id = #{projectId}
+    </delete>
+
+</mapper>
+

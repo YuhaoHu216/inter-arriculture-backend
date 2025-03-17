@@ -25,7 +25,7 @@ public class AdminUserInfoController {
       * 添加或更新成员信息
       */
      @PostMapping("/saveOrUpdateInfo")
-     @AdminVerify
+//     @AdminVerify
      public Result saveOrUpdateInfo(Integer id,
                                     Integer studentId,
                                     String name,
