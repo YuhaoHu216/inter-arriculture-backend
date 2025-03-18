@@ -1,0 +1,8 @@
+2025-03-18 10:42:25 [DEBUG][reactor.util.Loggers][debug][245]-> Using Slf4j logging framework
+2025-03-18 10:42:25 [DEBUG][reactor.core.publisher.Hooks][debug][245]-> Enabling stacktrace debugging via onOperatorDebug
+2025-03-18 11:12:34 [DEBUG][reactor.util.Loggers][debug][245]-> Using Slf4j logging framework
+2025-03-18 11:12:34 [DEBUG][reactor.core.publisher.Hooks][debug][245]-> Enabling stacktrace debugging via onOperatorDebug
+2025-03-18 11:14:55 [DEBUG][reactor.util.Loggers][debug][245]-> Using Slf4j logging framework
+2025-03-18 11:14:55 [DEBUG][reactor.core.publisher.Hooks][debug][245]-> Enabling stacktrace debugging via onOperatorDebug
+2025-03-18 11:36:51 [DEBUG][reactor.util.Loggers][debug][245]-> Using Slf4j logging framework
+2025-03-18 11:36:51 [DEBUG][reactor.core.publisher.Hooks][debug][245]-> Enabling stacktrace debugging via onOperatorDebug

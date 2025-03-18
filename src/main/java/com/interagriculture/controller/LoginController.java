@@ -40,12 +40,14 @@ public class LoginController {
     private AdminService adminService;
     private static Logger logger = Logger.getLogger(LoginController.class.toString());
 
-    @PostMapping("/verifCode")
-    public Result verifCode(){
+    @CrossOrigin
+    @PostMapping("/verifyCode")
+    public Result verifyCode(){
         logger.info("info输出日志");
         ArithmeticCaptcha arithmeticCaptcha = new ArithmeticCaptcha(100, 42);
         //获取小写验证码
         String code = arithmeticCaptcha.text().toLowerCase();
+        log.info("code:{}",code);
         String checkCodeKey = Constants.验证码Key + MD5Util.encrypt(UUID.randomUUID().toString());
         //验证码转成base64格式
         String checkCodeBase64 = arithmeticCaptcha.toBase64();
@@ -56,8 +58,8 @@ public class LoginController {
     }
 
 
-    @PostMapping("/loging")
-    public Result loging(@RequestBody LoginDto loginDto){
+    @PostMapping("/login")
+    public Result login(@RequestBody LoginDto loginDto){
 
         String session = adminService.loginCheck(loginDto);
         HashMap<String, String> map = new HashMap<>();

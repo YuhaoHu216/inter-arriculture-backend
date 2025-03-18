@@ -1,0 +1,1 @@
+1.jdk用1.8的，否则验证码的easy-captcha会报错
