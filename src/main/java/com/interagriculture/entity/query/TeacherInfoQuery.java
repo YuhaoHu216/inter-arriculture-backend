@@ -1,10 +1,18 @@
 package com.interagriculture.entity.query;
 
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.checkerframework.checker.units.qual.A;
+
 import java.io.Serializable;
 
 /**
  * @author 11 2024/11/14
  */
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
 public class TeacherInfoQuery implements Serializable {
     private static final long serialVersionUID = 660703851085157537L;
     /**
@@ -20,79 +28,24 @@ public class TeacherInfoQuery implements Serializable {
      */
     private String title;
     /**
-     * 基本信息
+     * 邮箱
      */
-    private String essentialInfo;
+    private String email;
     /**
      * 照片 图片
      */
     private String picture;
-
+    /**
+     * 研究方向
+     */
+    private String research;
+    /**
+     * 办公室地址
+     */
+    private String office;
     private Integer pageNum;
     private Integer pageSize;
     private String orderBy;
 
-    public Integer getPageNum() {
-        return pageNum;
-    }
 
-    public void setPageNum(Integer pageNum) {
-        this.pageNum = pageNum;
-    }
-
-    public Integer getPageSize() {
-        return pageSize;
-    }
-
-    public void setPageSize(Integer pageSize) {
-        this.pageSize = pageSize;
-    }
-
-    public String getOrderBy() {
-        return orderBy;
-    }
-
-    public void setOrderBy(String orderBy) {
-        this.orderBy = orderBy;
-    }
-
-    public Integer getTeacherId() {
-        return teacherId;
-    }
-
-    public void setTeacherId(Integer teacherId) {
-        this.teacherId = teacherId;
-    }
-
-    public String getTeacherName() {
-        return teacherName;
-    }
-
-    public void setTeacherName(String teacherName) {
-        this.teacherName = teacherName;
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
-    public String getEssentialInfo() {
-        return essentialInfo;
-    }
-
-    public void setEssentialInfo(String essentialInfo) {
-        this.essentialInfo = essentialInfo;
-    }
-
-    public String getPicture() {
-        return picture;
-    }
-
-    public void setPicture(String picture) {
-        this.picture = picture;
-    }
 }

@@ -25,10 +25,10 @@ public class AdminTeacherController {
     public Result saveOrUpdateInfo(Integer teacherId,
                                    String teacherName,
                                    String title,
-                                   String essentialInfo,
+                                   String email,
                                    @RequestPart(required = false) MultipartFile picture) {
         TeacherInfo teacherInfo = new TeacherInfo();
-        teacherInfo.setEssentialInfo(essentialInfo);
+        teacherInfo.setEmail(email);
         teacherInfo.setTeacherName(teacherName);
         teacherInfo.setTitle(title);
         teacherInfo.setTeacherId(teacherId);

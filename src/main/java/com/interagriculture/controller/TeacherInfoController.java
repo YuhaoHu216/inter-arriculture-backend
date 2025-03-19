@@ -27,6 +27,11 @@ public class TeacherInfoController {
     @Resource
     private TeacherInfoService teacherInfoService;
 
+    /**
+     * 查询导师信息
+     * @param teacherInfoQuery
+     * @return
+     */
    @GetMapping("/getInfo")
     public Result<PageResult> getInfo(@RequestBody(required = false) TeacherInfoQuery teacherInfoQuery){
        PageResult pageResult= teacherInfoService.findByPage(teacherInfoQuery);

@@ -41,6 +41,11 @@ public class UserInfoServiceImpl implements UserInfoService {
     @Resource
     private UploadFileUtil uploadFileUtil;
 
+    /**
+     * 分页查询学生
+     * @param userInfoQuery
+     * @return
+     */
     @Override
     public PageResult selectByPage(UserInfoQuery userInfoQuery) {
         UserInfo userInfo = new UserInfo();
@@ -66,6 +71,11 @@ public class UserInfoServiceImpl implements UserInfoService {
         return new PageResult(count,userInfoList);
     }
 
+    /**
+     * 修改学生信息
+     * @param userInfo
+     * @param picture
+     */
     @Override
     @Transactional
     public void saveOrUpdateInfo(UserInfo userInfo,MultipartFile picture) {
@@ -87,6 +97,11 @@ public class UserInfoServiceImpl implements UserInfoService {
 
     }
 
+    /**
+     * 根据id查询学生
+     * @param id
+     * @return
+     */
     @Override
     public UserInfo selectById(Integer id) {
         UserInfo userInfo = userInfoMapper.queryById(id);
@@ -97,6 +112,10 @@ public class UserInfoServiceImpl implements UserInfoService {
 
     }
 
+    /**
+     * 根据id删除学生
+     * @param id
+     */
     @Override
     public void deleteById(Integer id) {
         UserInfo userInfo = userInfoMapper.selectById(id);

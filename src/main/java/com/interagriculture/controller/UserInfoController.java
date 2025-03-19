@@ -5,12 +5,8 @@ import com.interagriculture.common.Result;
 import com.interagriculture.entity.UserInfo;
 import com.interagriculture.entity.query.UserInfoQuery;
 import com.interagriculture.service.UserInfoService;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import javax.annotation.PostConstruct;
 import javax.annotation.Resource;
 
 /**

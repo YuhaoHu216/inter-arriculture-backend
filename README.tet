@@ -1,1 +1,2 @@
 1.jdk用1.8的，否则验证码的easy-captcha会报错
+2.UserInfo.java里不能删qq这个属性,不然会报错.先凑活用,以后再排查

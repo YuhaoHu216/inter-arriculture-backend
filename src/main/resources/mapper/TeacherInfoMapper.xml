@@ -13,7 +13,7 @@
     <!--查询单个-->
     <select id="queryById" resultMap="TeacherInfoMap">
         select
-teacher_id,teacher_name,title,essential_info,picture
+teacher_id,teacher_name,title,email,picture
         from teacher_info
         where teacher_id = #{teacherId}
     </select>
@@ -57,15 +57,15 @@ teacher_idteacher_nametitleessential_infopicture
             <if test="title != null and title != ''">
                 and title like concat('%',#{title},'%')
             </if>
-            <if test="essentialInfo != null and essentialInfo != ''">
-                and essential_info like concat('%',#{essentialInfo},'%')
+            <if test="email != null and email != ''">
+                and email = #{email}
             </if>
+
         </where>
     </select>
     <select id="queryAllByPage" resultType="com.interagriculture.entity.TeacherInfo"
             parameterType="com.interagriculture.entity.query.TeacherInfoQuery">
-        select
-teacher_id,teacher_name,title,essential_info,picture
+        select *
         from teacher_info
         <where>
             <if test="teacherId != null">
@@ -77,8 +77,8 @@ teacher_id,teacher_name,title,essential_info,picture
             <if test="title != null and title != ''">
                 and title like concat('%',#{title},'%')
             </if>
-           <if test="essentialInfo != null and essentialInfo != ''">
-               and essential_info like concat('%',#{essentialInfo},'%')
+           <if test="email != null and email != ''">
+               and email = #{email}
            </if>
         </where>
     </select>

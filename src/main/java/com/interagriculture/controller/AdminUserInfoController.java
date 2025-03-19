@@ -31,7 +31,6 @@ public class AdminUserInfoController {
                                     String name,
                                     String specialty,
                                     String email,
-                                    String qq,
                                     String direction,
                                     String blog,
                                     String briInfo,
@@ -43,7 +42,6 @@ public class AdminUserInfoController {
           userInfo.setName(name);
           userInfo.setSpecialty(specialty);
           userInfo.setEmail(email);
-          userInfo.setQq(qq);
           userInfo.setDirection(direction);
           userInfo.setBlog(blog);
           userInfo.setBriInfo(briInfo);

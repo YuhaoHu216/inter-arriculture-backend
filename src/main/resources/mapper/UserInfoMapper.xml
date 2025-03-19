@@ -7,7 +7,6 @@
         <result property="name" column="name" jdbcType="VARCHAR"/>
         <result property="specialty" column="specialty" jdbcType="VARCHAR"/>
         <result property="email" column="email" jdbcType="VARCHAR"/>
-        <result property="qq" column="qq" jdbcType="VARCHAR"/>
         <result property="picture" column="picture" jdbcType="VARCHAR"/>
         <result property="blog" column="blog" jdbcType="VARCHAR"/>
         <result property="direction" column="direction" jdbcType="VARCHAR"/>
@@ -15,16 +14,14 @@
 
     <!--查询单个-->
     <select id="queryById" resultMap="UserInfoMap">
-        select
-student_id,name,specialty,email,qq,picture,blog,direction
+        select *
         from user_info
         where id=#{id}
     </select>
 
     <!--查询指定行数据-->
     <select id="queryAllByLimit" resultMap="UserInfoMap">
-        select
-student_id,name,specialty,email,qq,picture,blog,direction
+        select *
         from user_info
         <where>
             <if test="userId != null">
@@ -38,9 +35,6 @@ student_id,name,specialty,email,qq,picture,blog,direction
             </if>
             <if test="email != null and email != ''">
                 and email = #{email}
-            </if>
-            <if test="qq != null and qq != ''">
-                and qq = #{qq}
             </if>
             <if test="picture != null and picture != ''">
                 and picture = #{picture}
@@ -88,7 +82,7 @@ student_id,name,specialty,email,qq,picture,blog,direction
     </select>
     <select id="selectByPage" resultType="com.interagriculture.entity.UserInfo"
             parameterType="com.interagriculture.entity.query.UserInfoQuery">
-        select id,student_id,name,specialty,email,qq,picture,blog,direction
+        select *
         from user_info
         <where>
             <if test="id!=null">and id=#{id}</if>
@@ -144,18 +138,18 @@ student_id,name,specialty,email,qq,picture,blog,direction
     </insert>
 
     <insert id="insertBatch" keyProperty="userId" useGeneratedKeys="true">
-        insert into user_info(name,specialty,email,qq,picture,blog,direction)
+        insert into user_info(name,specialty,email,picture,blog,direction)
         values
         <foreach collection="entities" item="entity" separator=",">
-        (#{entity.name}#{entity.specialty}#{entity.email}#{entity.qq}#{entity.picture}#{entity.blog}#{entity.direction})
+        (#{entity.name}#{entity.specialty}#{entity.email}#{entity.picture}#{entity.blog}#{entity.direction})
         </foreach>
     </insert>
 
     <insert id="insertOrUpdateBatch" keyProperty="userId" useGeneratedKeys="true">
-        insert into user_info(name,specialty,email,qq,picture,blog,direction)
+        insert into user_info(name,specialty,email,picture,blog,direction)
         values
         <foreach collection="entities" item="entity" separator=",">
-            (#{entity.name}#{entity.specialty}#{entity.email}#{entity.qq}#{entity.picture}#{entity.blog}#{entity.direction})
+            (#{entity.name}#{entity.specialty}#{entity.email}#{entity.picture}#{entity.blog}#{entity.direction})
         </foreach>
         on duplicate key update
 name = values(name)specialty = values(specialty)email = values(email)qq = values(qq)picture = values(picture)blog = values(blog)direction = values(direction)

@@ -1,5 +1,10 @@
 package com.interagriculture.entity;
 
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.checkerframework.checker.units.qual.N;
+
 import java.io.Serializable;
 
 /**
@@ -8,6 +13,9 @@ import java.io.Serializable;
  * @author makejava
  * @since 2024-11-13 22:08:27
  */
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
 public class TeacherInfo implements Serializable {
     private static final long serialVersionUID = 660703851085157537L;
 /**
@@ -25,52 +33,24 @@ public class TeacherInfo implements Serializable {
 /**
      * 基本信息
      */
-    private String essentialInfo;
+    private String email;
 /**
      * 照片 图片
      */
     private String picture;
 
+    /**
+     * 研究方向
+     */
+    private String research;
 
-    public Integer getTeacherId() {
-        return teacherId;
-    }
+    /**
+     * 办公室地址
+     */
+    private String office;
 
-    public void setTeacherId(Integer teacherId) {
-        this.teacherId = teacherId;
-    }
 
-    public String getTeacherName() {
-        return teacherName;
-    }
 
-    public void setTeacherName(String teacherName) {
-        this.teacherName = teacherName;
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
-    public String getEssentialInfo() {
-        return essentialInfo;
-    }
-
-    public void setEssentialInfo(String essentialInfo) {
-        this.essentialInfo = essentialInfo;
-    }
-
-    public String getPicture() {
-        return picture;
-    }
-
-    public void setPicture(String picture) {
-        this.picture = picture;
-    }
 
 }
 
