@@ -37,7 +37,7 @@ public interface ProjectMapper {
      * @param projectQuery 查询条件
      * @return 总行数
      */
-    long count(ProjectQuery projectQuery);
+    Long count(ProjectQuery projectQuery);
 
     /**
      * 新增数据

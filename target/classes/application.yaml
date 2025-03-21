@@ -65,6 +65,9 @@ mybatis:
   configuration:
     #开启驼峰映射
     map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+
 
 file:
   upload:

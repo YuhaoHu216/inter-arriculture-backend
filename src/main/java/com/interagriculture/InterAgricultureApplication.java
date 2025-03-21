@@ -13,6 +13,7 @@ import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 @EnableWebMvc
 @MapperScan(basePackages = {"com.interagriculture.mapper"})
 @EnableAsync
+
 public class InterAgricultureApplication {
     public static void main(String args[]){
         SpringApplication.run(InterAgricultureApplication.class);

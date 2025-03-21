@@ -1,6 +1,7 @@
 package com.interagriculture.service.impl;
 
 import com.github.pagehelper.PageHelper;
+import com.github.pagehelper.PageInfo;
 import com.interagriculture.common.PageResult;
 import com.interagriculture.entity.Project;
 import com.interagriculture.entity.query.ProjectQuery;
@@ -85,7 +86,7 @@ public class ProjectServiceImpl implements ProjectService {
         if(projectQuery!=null && projectQuery.getOrderBy()!=null){
             PageHelper.orderBy(projectQuery.getOrderBy());
         }
-        long count = projectMapper.count(projectQuery);
+        Long count = projectMapper.count(projectQuery);
         List<Project> projectList = projectMapper.selectByPage(projectQuery);
         return new PageResult(count,projectList);
     }

@@ -27,6 +27,11 @@ public class ProjectController {
     @Resource
     private ProjectService projectService;
 
+    /**
+     * 显示项目
+     * @param projectQuery
+     * @return
+     */
     @GetMapping("/getOurProjects")
     public Result<PageResult> getOurProjects(@RequestBody(required = false)ProjectQuery projectQuery){
         PageResult pageResult = projectService.findByPage(projectQuery);
