@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.interagriculture.mapper.HonorMapper">
+
+    <select id="pageQuery" resultType="com.interagriculture.entity.Honor">
+        select * from honor
+        <where>
+            <if test="id != null and id != ''">
+                and id = #{id}
+            </if>
+            <if test="title != null and title != ''">
+                and title like concat('%',#{title},'%')
+            </if>
+            <if test="type != null and type != ''">
+                and type = #{type}
+            </if>
+            <if test="time != null and time != ''">
+                and time = #{time}
+            </if>
+            <if test="winners != null and winners != ''">
+                and winners like concat('%',#{winners},'%')
+            </if>
+        </where>
+    </select>
+
+</mapper>
+

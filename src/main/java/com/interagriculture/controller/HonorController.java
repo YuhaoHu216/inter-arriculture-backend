@@ -1,0 +1,37 @@
+package com.interagriculture.controller;
+
+import com.interagriculture.common.PageResult;
+import com.interagriculture.common.Result;
+import com.interagriculture.entity.Honor;
+import com.interagriculture.mapper.HonorMapper;
+import com.interagriculture.service.HonorService;
+import javafx.beans.DefaultProperty;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+/**
+ * 荣誉奖项的响应数据
+ */
+@RestController
+@Slf4j
+@RequestMapping("/honor")
+public class HonorController {
+
+    @Autowired
+    private HonorService honorService;
+    /**
+     * 分页获取荣誉奖项,并且分页展示
+     */
+    @GetMapping("/get")
+    public Result<PageResult> getHonors(@RequestBody(required = false) Honor honor,
+                                        @RequestParam(defaultValue = "1") Integer pageNum,
+                                        @RequestParam(defaultValue = "5") Integer pageSize){
+        log.info("根据条件查询荣誉奖项,{},{},{}",honor,pageNum,pageSize);
+        PageResult pageResult = honorService.getHonors(honor,pageNum,pageSize);
+        return Result.ok(pageResult);
+    }
+
+}

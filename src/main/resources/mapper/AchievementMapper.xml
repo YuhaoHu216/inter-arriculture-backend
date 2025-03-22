@@ -11,16 +11,14 @@
 
     <!--查询单个-->
     <select id="queryById" resultMap="AchievementMap">
-        select
-id,user_id,achievement_name,impact_factor,type
+        select *
         from achievement
         where user_id = #{userId}
     </select>
 
     <!--查询指定行数据-->
     <select id="queryAllByLimit" resultMap="AchievementMap">
-        select
-user_id,achievement_name,impact_factor,type
+        select *
         from achievement
         <where>
             <if test="userId != null">
@@ -60,7 +58,7 @@ user_id,achievement_name,impact_factor,type
     </select>
     <select id="selectByPage" resultType="com.interagriculture.entity.Achievement"
             parameterType="com.interagriculture.entity.query.AchievementQuery">
-        select id,user_id,achievement_name,impact_factor,type
+        select *
         from achievement
         <where>
             <if test="achievementName != null and achievementName != ''">

@@ -1,6 +1,11 @@
 package com.interagriculture.entity;
 
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
 import java.io.Serializable;
+import java.time.LocalDate;
 
 /**
  * (Achievement)实体类
@@ -8,6 +13,9 @@ import java.io.Serializable;
  * @author makejava
  * @since 2024-10-24 19:14:25
  */
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
 public class Achievement implements Serializable {
     private static final long serialVersionUID = 965172599933480053L;
 
@@ -15,7 +23,7 @@ public class Achievement implements Serializable {
 /**
      * 学号
      */
-    private Integer userId;
+    private String members;
 /**
      * 期刊名或专利名
      */
@@ -28,47 +36,20 @@ public class Achievement implements Serializable {
      * 类型或专利
      */
     private String type;
+    /**
+     * 摘要
+     */
+    private String digest;
+    /**
+     * 日期
+     */
+    private LocalDate Date;
+    /**
+     * 用户id 防止报错
+     */
+    // TODO 以后做管理端再给你删了
+    private Integer userId;
 
-
-    public Integer getId() {
-        return id;
-    }
-
-    public void setId(Integer id) {
-        this.id = id;
-    }
-
-    public Integer getUserId() {
-        return userId;
-    }
-
-    public void setUserId(Integer userId) {
-        this.userId = userId;
-    }
-
-    public String getAchievementName() {
-        return achievementName;
-    }
-
-    public void setAchievementName(String achievementName) {
-        this.achievementName = achievementName;
-    }
-
-    public String getImpactFactor() {
-        return impactFactor;
-    }
-
-    public void setImpactFactor(String impactFactor) {
-        this.impactFactor = impactFactor;
-    }
-
-    public String getType() {
-        return type;
-    }
-
-    public void setType(String type) {
-        this.type = type;
-    }
 
 }
 

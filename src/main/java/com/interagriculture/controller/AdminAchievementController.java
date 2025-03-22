@@ -28,7 +28,7 @@ public class AdminAchievementController {
         return Result.ok();
     }
     @GetMapping("/{id}")
-    @AdminVerify
+//    @AdminVerify
     public Result<Achievement> getById(@PathVariable @NotNull Integer id) {
         Achievement achievement = achievementService.queryById(id);
         return Result.ok(achievement);

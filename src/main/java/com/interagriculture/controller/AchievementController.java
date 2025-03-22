@@ -29,7 +29,7 @@ public class AchievementController {
     private AchievementService achievementService;
 
     @GetMapping("/getAchievement")
-    @AdminVerify
+//    @AdminVerify
     public Result<PageResult> getAchievement(@RequestBody(required = false) AchievementQuery achievementQuery) {
             PageResult pageResult = achievementService.selectByPage(achievementQuery);
             return Result.ok(pageResult);
