@@ -80,3 +80,11 @@ logging:
         web:
           multipart: debug
 #spring.servlet.multipart.location=/path/to/your/temp/directory
+
+#配置阿里云OSS
+aliyun:
+  oss:
+    endpoint: https://oss-cn-beijing.aliyuncs.com
+    accessKeyId: LTAI5tA1nNWQj92yV9xzPL8e
+    accessKeySecret: cwxGMzgMkajlDNBVdyrotSjORpAG9i
+    bucketName: hyhstudy
