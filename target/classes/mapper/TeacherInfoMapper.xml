@@ -83,22 +83,7 @@ teacher_idteacher_nametitleessential_infopicture
         </where>
     </select>
 
-    <!--新增所有列-->
-    <insert id="insert" keyProperty="teacherId" useGeneratedKeys="true">
-        insert into teacher_info
-            <trim prefix="(" suffix=")" suffixOverrides=",">
-                <if test="teacherName != null">teacher_name,</if>
-                <if test="title != null">title,</if>
-                <if test="essentialInfo != null">essential_info,</if>
-                <if test="picture != null">picture,</if>
-            </trim>
-            <trim prefix="values (" suffix=")" suffixOverrides=",">
-                <if test="teacherName != null">#{teacherName},</if>
-                <if test="title != null">#{title},</if>
-                <if test="essentialInfo != null">#{essentialInfo},</if>
-                <if test="picture != null">#{picture},</if>
-            </trim>
-    </insert>
+
 
     <insert id="insertBatch" keyProperty="teacherId" useGeneratedKeys="true">
         insert into teacher_info(teacher_nametitleessential_infopicture)
@@ -117,6 +102,7 @@ teacher_idteacher_nametitleessential_infopicture
         on duplicate key update
 teacher_name = values(teacher_name)title = values(title)essential_info = values(essential_info)picture = values(picture)
     </insert>
+
     <insert id="insertOrUpdate" parameterType="com.interagriculture.entity.TeacherInfo">
         insert into teacher_info
         <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -142,25 +128,6 @@ teacher_name = values(teacher_name)title = values(title)essential_info = values(
         </trim>
     </insert>
 
-    <!--通过主键修改数据-->
-    <update id="update">
-        update teacher_info
-        <set>
-            <if test="teacherName != null and teacherName != ''">
-                teacher_name = #{teacherName},
-            </if>
-            <if test="title != null and title != ''">
-                title = #{title},
-            </if>
-            <if test="essentialInfo != null and essentialInfo != ''">
-                essential_info = #{essentialInfo},
-            </if>
-            <if test="picture != null and picture != ''">
-                picture = #{picture},
-            </if>
-        </set>
-        where teacher_id = #{teacherId}
-    </update>
 
     <!--通过主键删除-->
     <delete id="deleteById">
