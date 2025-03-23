@@ -74,26 +74,21 @@ public class UserInfoServiceImpl implements UserInfoService {
     /**
      * 修改学生信息
      * @param userInfo
-     * @param picture
      */
     @Override
     @Transactional
-    public void saveOrUpdateInfo(UserInfo userInfo,MultipartFile picture) {
+    public void saveOrUpdateInfo(UserInfo userInfo) {
         //id为空，则为添加信息
         //添加后返回id
         //如果是添加，先添加基本信息，
         //添加操作
-        if(picture==null){
-            userInfoMapper.insertOrUpdate(userInfo);
-            return;
+        if(userInfo.getId() == null){
+            // 是添加操作
+            userInfoMapper.insertUserInfo(userInfo);
+        }else{
+            // 是修改操作
+            userInfoMapper.updateUserInfo(userInfo);
         }
-            String searchPath = uploadFileUtil.uploadUserFile(Constants.STUDENT, userInfo.getStudentId(), picture);
-            userInfo.setPicture(searchPath);
-            try {
-                userInfoMapper.insertOrUpdate(userInfo);
-            }catch (Exception e){
-                throw new CustomException(ExceptionCodeEnum.FORMAT_ERROR);
-            }
 
     }
 
@@ -118,11 +113,6 @@ public class UserInfoServiceImpl implements UserInfoService {
      */
     @Override
     public void deleteById(Integer id) {
-        UserInfo userInfo = userInfoMapper.selectById(id);
-        int i = userInfoMapper.deleteById(id);
-        uploadFileUtil.removePicture(Constants.STUDENT,userInfo.getStudentId(),userInfo.getPicture());
-        if(i!=1){
-            throw new CustomException(ExceptionCodeEnum.USER_NOT_EXIST);
-        }
+        userInfoMapper.deleteById(id);
     }
 }

@@ -2,10 +2,7 @@ package com.interagriculture.mapper;
 
 import com.interagriculture.entity.UserInfo;
 import com.interagriculture.entity.query.UserInfoQuery;
-import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Param;
-import org.apache.ibatis.annotations.Select;
-import org.apache.ibatis.annotations.Update;
+import org.apache.ibatis.annotations.*;
 import org.springframework.data.domain.Pageable;
 import java.util.List;
 
@@ -92,5 +89,22 @@ public interface UserInfoMapper {
     @Select("select * from user_info where id = #{id}")
     UserInfo selectById(Integer id);
 
+    /**
+     * 单条数据的新增
+     * @param userInfo
+     */
+    @Insert("insert into user_info(student_id, name, specialty, email, picture, blog, direction, bri_info, position, achievements_num, attend_time, sex, grade) " +
+            "values " +
+            "(#{studentId},#{name},#{specialty},#{email},#{picture},#{blog},#{direction},#{briInfo},#{position},#{achievementsNum},#{attendTime},#{sex},#{grade})")
+    void insertUserInfo(UserInfo userInfo);
+
+    /**
+     * 单条数据的修改
+     * @param userInfo
+     */
+    @Update("update user_info set name = #{name},specialty = #{specialty},email = #{email},picture = #{picture}," +
+            "blog = #{blog},direction = #{direction},bri_info = #{briInfo},position = #{position},achievements_num = #{achievementsNum}," +
+            "attend_time = #{attendTime},sex = #{sex},grade = #{grade} where id = #{id}")
+    void updateUserInfo(UserInfo userInfo);
 }
 

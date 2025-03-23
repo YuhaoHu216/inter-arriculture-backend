@@ -4,6 +4,8 @@ import com.interagriculture.annotation.AdminVerify;
 import com.interagriculture.common.Result;
 import com.interagriculture.entity.UserInfo;
 import com.interagriculture.service.UserInfoService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -19,6 +21,7 @@ import java.io.IOException;
 @RequestMapping("/adminUserInfo")
 public class AdminUserInfoController {
 
+     private static final Logger log = LoggerFactory.getLogger(AdminUserInfoController.class);
      @Resource
      private UserInfoService userInfoService;
      /**
@@ -26,37 +29,20 @@ public class AdminUserInfoController {
       */
      @PostMapping("/saveOrUpdateInfo")
 //     @AdminVerify
-     public Result saveOrUpdateInfo(Integer id,
-                                    Integer studentId,
-                                    String name,
-                                    String specialty,
-                                    String email,
-                                    String direction,
-                                    String blog,
-                                    String briInfo,
-                                    @RequestParam(required = false) MultipartFile picture) throws IOException {
-
-          UserInfo userInfo = new UserInfo();
-          userInfo.setId(id);
-          userInfo.setStudentId(studentId);
-          userInfo.setName(name);
-          userInfo.setSpecialty(specialty);
-          userInfo.setEmail(email);
-          userInfo.setDirection(direction);
-          userInfo.setBlog(blog);
-          userInfo.setBriInfo(briInfo);
-          userInfoService.saveOrUpdateInfo(userInfo,picture);
+     public Result saveOrUpdateInfo(@RequestBody UserInfo userInfo) {
+          log.info("修改或新增成员:{}",userInfo);
+          userInfoService.saveOrUpdateInfo(userInfo);
           return Result.ok();
      }
 
      @GetMapping("/{id}")
-     @AdminVerify
+//     @AdminVerify
      public Result<UserInfo> getById(@PathVariable @NotNull Integer id){
           return Result.ok(userInfoService.selectById(id));
      }
 
      @PostMapping("/delete")
-     @AdminVerify
+//     @AdminVerify
      public Result deleteById(@RequestParam @NotNull Integer id){
           userInfoService.deleteById(id);
           return Result.ok("删除成功");
