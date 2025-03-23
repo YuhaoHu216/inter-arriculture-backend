@@ -21,20 +21,37 @@ public class AdminAchievementController {
     @Resource
     private AchievementService achievementService;
 
+    /**
+     * 论文的增或改
+     * @param achievement
+     * @return
+     */
     @PostMapping("/saveOrUpdateInfo")
-    @AdminVerify
+//    @AdminVerify
     public Result saveOrUpdateInfo(@RequestBody Achievement achievement) {
         achievementService.saveOrUpdateInfo(achievement);
         return Result.ok();
     }
+
+    /**
+     * 根据id查询论文
+     * @param id
+     * @return
+     */
     @GetMapping("/{id}")
 //    @AdminVerify
     public Result<Achievement> getById(@PathVariable @NotNull Integer id) {
         Achievement achievement = achievementService.queryById(id);
         return Result.ok(achievement);
     }
-    @PostMapping("/delete")
-    @AdminVerify
+
+    /**
+     * 根据id删除论文
+     * @param id
+     * @return
+     */
+    @DeleteMapping("/delete")
+//    @AdminVerify
     public Result deleteById(@RequestParam @NotNull Integer id) {
         boolean deleteRes = achievementService.deleteById(id);
         if(!deleteRes){

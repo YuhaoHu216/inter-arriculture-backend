@@ -2,6 +2,7 @@ package com.interagriculture.mapper;
 
 import com.interagriculture.entity.Achievement;
 import com.interagriculture.entity.query.AchievementQuery;
+import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Param;
 import org.springframework.data.domain.Pageable;
 import java.util.List;
@@ -45,6 +46,9 @@ public interface AchievementMapper {
      * @param achievement 实例对象
      * @return 影响行数
      */
+    @Insert("insert into achievement(members, achievement_name, impact_factor, type, digest, date)" +
+            "values " +
+            "(#{members},#{achievementName},#{impactFactor},#{type},#{digest},#{date})")
     int insert(Achievement achievement);
 
     /**

@@ -49,8 +49,5 @@ public class TeacherInfo implements Serializable {
      */
     private String office;
 
-
-
-
 }
 

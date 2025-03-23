@@ -4,6 +4,7 @@ import com.interagriculture.annotation.AdminVerify;
 import com.interagriculture.common.Result;
 import com.interagriculture.entity.UserInfo;
 import com.interagriculture.service.UserInfoService;
+import org.apache.ibatis.annotations.Delete;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.annotation.*;
@@ -41,7 +42,7 @@ public class AdminUserInfoController {
           return Result.ok(userInfoService.selectById(id));
      }
 
-     @PostMapping("/delete")
+     @DeleteMapping("/delete")
 //     @AdminVerify
      public Result deleteById(@RequestParam @NotNull Integer id){
           userInfoService.deleteById(id);

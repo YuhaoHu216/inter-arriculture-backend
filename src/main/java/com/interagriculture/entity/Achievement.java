@@ -21,7 +21,7 @@ public class Achievement implements Serializable {
 
     private Integer id;
 /**
-     * 学号
+     * 人员名
      */
     private String members;
 /**
@@ -43,7 +43,7 @@ public class Achievement implements Serializable {
     /**
      * 日期
      */
-    private LocalDate Date;
+    private LocalDate date;
     /**
      * 用户id 防止报错
      */

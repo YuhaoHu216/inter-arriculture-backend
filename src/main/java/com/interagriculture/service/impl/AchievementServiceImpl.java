@@ -103,10 +103,10 @@ public class AchievementServiceImpl implements AchievementService {
      */
     @Override
     public void saveOrUpdateInfo(Achievement achievement) {
-        if(achievement.getUserId()==null){
+        if(achievement.getId()==null){
             achievementMapper.insert(achievement);
         }else {
-            achievementMapper.insertOrUpdate(achievement);
+            achievementMapper.update(achievement);
         }
 
     }

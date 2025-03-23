@@ -2,7 +2,9 @@ package com.interagriculture.mapper;
 
 import com.interagriculture.entity.TeacherInfo;
 import com.interagriculture.entity.query.TeacherInfoQuery;
+import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Update;
 import org.springframework.data.domain.Pageable;
 import java.util.List;
 
@@ -45,6 +47,9 @@ public interface TeacherInfoMapper {
      * @param teacherInfo 实例对象
      * @return 影响行数
      */
+    @Insert("insert into teacher_info(teacher_name, title, email, picture, research, office) " +
+            "values " +
+            "(#{teacherName},#{title},#{email},#{picture},#{research},#{office})")
     int insert(TeacherInfo teacherInfo);
 
     /**
@@ -70,6 +75,8 @@ public interface TeacherInfoMapper {
      * @param teacherInfo 实例对象
      * @return 影响行数
      */
+    @Update("update teacher_info set teacher_name = #{teacherName},title = #{title},email = #{email},picture = #{picture}," +
+            "research = #{research},office = #{office} where teacher_id = #{teacherId}")
     int update(TeacherInfo teacherInfo);
 
     /**

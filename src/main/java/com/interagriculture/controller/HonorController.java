@@ -6,10 +6,12 @@ import com.interagriculture.entity.Honor;
 import com.interagriculture.mapper.HonorMapper;
 import com.interagriculture.service.HonorService;
 import javafx.beans.DefaultProperty;
+import javafx.scene.paint.PhongMaterial;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import javax.websocket.server.PathParam;
 import java.util.List;
 
 /**
@@ -28,10 +30,31 @@ public class HonorController {
     @GetMapping("/get")
     public Result<PageResult> getHonors(@RequestBody(required = false) Honor honor,
                                         @RequestParam(defaultValue = "1") Integer pageNum,
-                                        @RequestParam(defaultValue = "5") Integer pageSize){
+                                        @RequestParam(defaultValue = "100") Integer pageSize){
         log.info("根据条件查询荣誉奖项,{},{},{}",honor,pageNum,pageSize);
         PageResult pageResult = honorService.getHonors(honor,pageNum,pageSize);
         return Result.ok(pageResult);
+    }
+
+    /**
+     *  荣誉的增与改
+     */
+    @PostMapping("/saveOrUpdateInfo")
+    public Result saveOrUpdateInfo(@RequestBody Honor honor){
+        log.info("荣誉的增改,{}",honor);
+        honorService.saveOrUpdateInfo(honor);
+        return Result.ok();
+    }
+
+    /**
+     * 荣誉的删除
+     */
+    @DeleteMapping("/{id}")
+    public Result delete(@PathVariable Integer id){
+        log.info("删除荣誉项,id:{}",id);
+        honorService.delete(id);
+        return Result.ok();
+
     }
 
 }

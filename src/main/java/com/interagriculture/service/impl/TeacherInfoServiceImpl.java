@@ -74,32 +74,22 @@ public class TeacherInfoServiceImpl implements TeacherInfoService {
      * @return 是否成功
      */
     @Override
-    public boolean deleteById(Integer teacherId) {
-        int delete = teacherInfoMapper.deleteById(teacherId);
-        TeacherInfo teacherInfo = teacherInfoMapper.queryById(teacherId);
-        if(teacherInfo==null){
-            throw new CustomException(ExceptionCodeEnum.DELETE_ERROR);
-        }
-        uploadFileUtil.removePicture(Constants.TEACHER,teacherId,teacherInfo.getPicture());
-        if(delete==0){
-            throw new CustomException(ExceptionCodeEnum.DELETE_ERROR);
-        }
-        return false;
+    public void deleteById(Integer teacherId) {
+        teacherInfoMapper.deleteById(teacherId);
     }
 
     /**
      * 保存或更新
      * @param teacherInfo
-     * @param picture
      */
     @Override
-    public void saveOrUpdateInfo(TeacherInfo teacherInfo, MultipartFile picture) {
+    public void saveOrUpdateInfo(TeacherInfo teacherInfo) {
         if(teacherInfo.getTeacherId()==null){
             teacherInfoMapper.insert(teacherInfo);
+        }else {
+            teacherInfoMapper.update(teacherInfo);
         }
-        String searchPath = uploadFileUtil.uploadUserFile(Constants.TEACHER, teacherInfo.getTeacherId(), picture);
-        teacherInfo.setPicture(searchPath);
-        teacherInfoMapper.insertOrUpdate(teacherInfo);
+
     }
 
     /**

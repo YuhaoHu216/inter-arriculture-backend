@@ -26,12 +26,10 @@ public class UserInfo implements Serializable {
 /**
      * 用户id，学生填学号
      */
-    @NotNull
     private Integer studentId;
 /**
      * 姓名
      */
-    @NotEmpty
     private String name;
 /**
      * 专业：物联网2022

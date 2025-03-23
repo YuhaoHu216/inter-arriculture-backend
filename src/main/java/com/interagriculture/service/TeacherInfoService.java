@@ -45,14 +45,13 @@ public interface TeacherInfoService {
      * @param teacherId 主键
      * @return 是否成功
      */
-    boolean deleteById(Integer teacherId);
+    void deleteById(Integer teacherId);
 
     /**
      * 新增或修改
      * @param teacherInfo
-     * @param picture
      */
-    void saveOrUpdateInfo(TeacherInfo teacherInfo, MultipartFile picture);
+    void saveOrUpdateInfo(TeacherInfo teacherInfo);
 
     /**
      * 分页查询

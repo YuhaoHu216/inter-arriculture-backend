@@ -5,6 +5,7 @@ import com.interagriculture.common.Result;
 import com.interagriculture.entity.UserInfo;
 import com.interagriculture.entity.query.UserInfoQuery;
 import com.interagriculture.service.UserInfoService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
@@ -17,6 +18,7 @@ import javax.annotation.Resource;
  */
 @RestController
 @RequestMapping("/userInfo")
+@Slf4j
 public class UserInfoController {
     @Resource
     private UserInfoService userInfoService;

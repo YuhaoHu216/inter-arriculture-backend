@@ -20,24 +20,25 @@ public class AdminTeacherController {
     @Resource
     private TeacherInfoService teacherInfoService;
 
+    /**
+     * 添加或修改老师信息
+     * @param teacherInfo
+     * @return
+     */
     @PostMapping("/saveOrUpdateInfo")
-    @AdminVerify
-    public Result saveOrUpdateInfo(Integer teacherId,
-                                   String teacherName,
-                                   String title,
-                                   String email,
-                                   @RequestPart(required = false) MultipartFile picture) {
-        TeacherInfo teacherInfo = new TeacherInfo();
-        teacherInfo.setEmail(email);
-        teacherInfo.setTeacherName(teacherName);
-        teacherInfo.setTitle(title);
-        teacherInfo.setTeacherId(teacherId);
-        teacherInfoService.saveOrUpdateInfo(teacherInfo,picture);
+//    @AdminVerify
+    public Result saveOrUpdateInfo(@RequestBody TeacherInfo teacherInfo) {
+        teacherInfoService.saveOrUpdateInfo(teacherInfo);
         return Result.ok();
     }
 
+    /**
+     * 删除老师信息
+     * @param teacherId
+     * @return
+     */
     @PostMapping("/delete")
-    @AdminVerify
+//    @AdminVerify
     public Result deleteById(@RequestParam @NotNull Integer teacherId) {
         teacherInfoService.deleteById(teacherId);
         return Result.ok();

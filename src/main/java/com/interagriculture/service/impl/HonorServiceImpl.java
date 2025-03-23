@@ -25,4 +25,27 @@ public class HonorServiceImpl implements HonorService {
         Page<Honor> page = (Page<Honor>) honorList;
         return new PageResult(page.getTotal(),page.getResult());
     }
+
+    /**
+     * 荣誉的增与改
+     * @param honor
+     */
+    @Override
+    public void saveOrUpdateInfo(Honor honor) {
+        //判断有无id的数据,有就为修改,无就为新增
+        if(honor.getId() == null){
+            honorMapper.insert(honor);
+        }else{
+            honorMapper.update(honor);
+        }
+    }
+
+    /**
+     * 荣誉信息的删除
+     * @param id
+     */
+    @Override
+    public void delete(Integer id) {
+        honorMapper.delete(id);
+    }
 }
