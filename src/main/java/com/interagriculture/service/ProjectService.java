@@ -45,7 +45,7 @@ public interface ProjectService {
      * @param projectId 主键
      * @return 是否成功
      */
-    boolean deleteById(Integer projectId);
+    void deleteById(Integer projectId);
 
     /**
      * 分页条件查询

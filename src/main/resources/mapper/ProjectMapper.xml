@@ -107,11 +107,7 @@
         </where>
     </select>
 
-    <!--新增所有列-->
-    <insert id="insert" keyProperty="projectId" useGeneratedKeys="true">
-        insert into project(project_name,main_people,member,start_time,status,end_time)
-        values (#{projectName}#{mainPeople}#{member}#{startTime}#{status}#{endTime})
-    </insert>
+
 
     <insert id="insertBatch" keyProperty="projectId" useGeneratedKeys="true">
         insert into project(project_namemain_peoplememberstart_timestatusend_time)
@@ -182,6 +178,12 @@ project_name = values(project_name)main_people = values(main_people)member = val
             </if>
             <if test="endTime != null">
                 end_time = #{endTime},
+            </if>
+            <if test="briInfo != null and briInfo != ''">
+                bri_info = #{briInfo},
+            </if>
+            <if test="fruits != null and fruits != ''">
+                fruits = #{fruits}
             </if>
         </set>
         where project_id = #{projectId}

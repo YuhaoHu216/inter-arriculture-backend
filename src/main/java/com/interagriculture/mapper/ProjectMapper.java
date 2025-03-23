@@ -2,6 +2,7 @@ package com.interagriculture.mapper;
 
 import com.interagriculture.entity.Project;
 import com.interagriculture.entity.query.ProjectQuery;
+import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Param;
 import org.springframework.data.domain.Pageable;
 import java.util.List;
@@ -45,6 +46,10 @@ public interface ProjectMapper {
      * @param project 实例对象
      * @return 影响行数
      */
+    @Insert("insert into project(project_name, main_people," +
+            " member, start_time, status, end_time, bri_info, fruits) " +
+            "values " +
+            "(#{projectName},#{mainPeople},#{member},#{startTime},#{status},#{endTime},#{briInfo},#{fruits})")
     int insert(Project project);
 
     /**

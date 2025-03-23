@@ -69,8 +69,8 @@ public class ProjectServiceImpl implements ProjectService {
      * @return 是否成功
      */
     @Override
-    public boolean deleteById(Integer projectId) {
-        return this.projectMapper.deleteById(projectId) > 0;
+    public void deleteById(Integer projectId) {
+        projectMapper.deleteById(projectId);
     }
 
     /**
@@ -93,6 +93,11 @@ public class ProjectServiceImpl implements ProjectService {
 
     @Override
     public void saveOrUpdate(Project project) {
-        projectMapper.insertOrUpdate(project);
+        if(project.getProjectId() == null){
+            projectMapper.insert(project);
+        }else {
+            projectMapper.update(project);
+        }
+
     }
 }

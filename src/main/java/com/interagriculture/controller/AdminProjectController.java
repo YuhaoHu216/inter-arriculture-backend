@@ -32,19 +32,16 @@ public class AdminProjectController {
      * @return
      */
     @GetMapping("/{projectId}")
-    @AdminVerify
+//    @AdminVerify
     public Result<Project> getById(@PathVariable @NotNull Integer projectId){
         Project project = projectService.queryById(projectId);
         return Result.ok(project);
     }
 
     @PostMapping("/delete")
-    @AdminVerify
+//    @AdminVerify
     public Result deleteById(@RequestParam @NotNull Integer projectId){
-        boolean deleteRes = projectService.deleteById(projectId);
-        if(!deleteRes){
-         throw new CustomException(ExceptionCodeEnum.DELETE_ERROR);
-        }
+        projectService.deleteById(projectId);
         return Result.ok();
     }
 }
