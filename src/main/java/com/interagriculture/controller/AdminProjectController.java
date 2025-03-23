@@ -38,7 +38,7 @@ public class AdminProjectController {
         return Result.ok(project);
     }
 
-    @PostMapping("/delete")
+    @DeleteMapping("/delete")
 //    @AdminVerify
     public Result deleteById(@RequestParam @NotNull Integer projectId){
         projectService.deleteById(projectId);

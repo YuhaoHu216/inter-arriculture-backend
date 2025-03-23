@@ -3127,3 +3127,28 @@ java.lang.IllegalArgumentException: invalid comparison: java.time.LocalDate and 
 2025-03-23 22:19:59 [INFO][org.springframework.web.servlet.DispatcherServlet][initServletBean][547]-> Completed initialization in 0 ms
 2025-03-23 22:19:59 [INFO][com.zaxxer.hikari.HikariDataSource][getConnection][110]-> HikariCPDatasource - Starting...
 2025-03-23 22:20:00 [INFO][com.zaxxer.hikari.HikariDataSource][getConnection][123]-> HikariCPDatasource - Start completed.
+2025-03-23 22:23:10 [INFO][com.interagriculture.controller.HonorController][getHonors][34]-> 根据条件查询荣誉奖项,null,1,100
+2025-03-23 22:30:04 [WARN][org.springframework.web.servlet.mvc.support.DefaultHandlerExceptionResolver][logException][208]-> Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'DELETE' not supported]
+2025-03-23 22:30:17 [WARN][org.springframework.web.servlet.mvc.support.DefaultHandlerExceptionResolver][logException][208]-> Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'DELETE' not supported]
+2025-03-23 22:31:04 [INFO][com.zaxxer.hikari.HikariDataSource][close][350]-> HikariCPDatasource - Shutdown initiated...
+2025-03-23 22:31:04 [INFO][com.zaxxer.hikari.HikariDataSource][close][352]-> HikariCPDatasource - Shutdown completed.
+2025-03-23 22:31:08 [INFO][com.interagriculture.InterAgricultureApplication][logStarting][55]-> Starting InterAgricultureApplication using Java 1.8.0_181 on LAPTOP-HYH-PC1 with PID 26304 (D:\Code\java\JavaWeb\springboot-project\inter_arriculture\inter_arriculture\target\classes started by HYH in D:\Code\java\JavaWeb\springboot-project\inter_arriculture\inter_arriculture)
+2025-03-23 22:31:08 [INFO][org.hibernate.validator.internal.util.Version][<clinit>][21]-> HV000001: Hibernate Validator 6.2.4.Final
+2025-03-23 22:31:08 [INFO][com.interagriculture.InterAgricultureApplication][logStartupProfileInfo][634]-> No active profile set, falling back to 1 default profile: "default"
+2025-03-23 22:31:08 [INFO][org.springframework.data.repository.config.RepositoryConfigurationDelegate][multipleStoresDetected][262]-> Multiple Spring Data modules found, entering strict repository configuration mode
+2025-03-23 22:31:08 [INFO][org.springframework.data.repository.config.RepositoryConfigurationDelegate][registerRepositoriesIn][132]-> Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2025-03-23 22:31:08 [INFO][org.springframework.data.repository.config.RepositoryConfigurationDelegate][registerRepositoriesIn][201]-> Finished Spring Data repository scanning in 8 ms. Found 0 Redis repository interfaces.
+2025-03-23 22:31:09 [INFO][org.springframework.boot.web.embedded.tomcat.TomcatWebServer][initialize][108]-> Tomcat initialized with port(s): 8080 (http)
+2025-03-23 22:31:09 [INFO][org.apache.coyote.http11.Http11NioProtocol][log][173]-> Initializing ProtocolHandler ["http-nio-8080"]
+2025-03-23 22:31:09 [INFO][org.apache.catalina.core.StandardService][log][173]-> Starting service [Tomcat]
+2025-03-23 22:31:09 [INFO][org.apache.catalina.core.StandardEngine][log][173]-> Starting Servlet engine: [Apache Tomcat/9.0.65]
+2025-03-23 22:31:09 [INFO][org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/inter]][log][173]-> Initializing Spring embedded WebApplicationContext
+2025-03-23 22:31:09 [INFO][org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext][prepareWebApplicationContext][292]-> Root WebApplicationContext: initialization completed in 877 ms
+2025-03-23 22:31:10 [INFO][org.apache.coyote.http11.Http11NioProtocol][log][173]-> Starting ProtocolHandler ["http-nio-8080"]
+2025-03-23 22:31:10 [INFO][org.springframework.boot.web.embedded.tomcat.TomcatWebServer][start][220]-> Tomcat started on port(s): 8080 (http) with context path '/inter'
+2025-03-23 22:31:10 [INFO][com.interagriculture.InterAgricultureApplication][logStarted][61]-> Started InterAgricultureApplication in 1.973 seconds (JVM running for 2.552)
+2025-03-23 22:31:14 [INFO][org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/inter]][log][173]-> Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-03-23 22:31:14 [INFO][org.springframework.web.servlet.DispatcherServlet][initServletBean][525]-> Initializing Servlet 'dispatcherServlet'
+2025-03-23 22:31:14 [INFO][org.springframework.web.servlet.DispatcherServlet][initServletBean][547]-> Completed initialization in 1 ms
+2025-03-23 22:31:14 [INFO][com.zaxxer.hikari.HikariDataSource][getConnection][110]-> HikariCPDatasource - Starting...
+2025-03-23 22:31:14 [INFO][com.zaxxer.hikari.HikariDataSource][getConnection][123]-> HikariCPDatasource - Start completed.
