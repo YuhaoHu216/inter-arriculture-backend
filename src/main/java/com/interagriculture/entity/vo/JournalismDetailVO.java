@@ -5,6 +5,8 @@ import com.interagriculture.entity.JournalismMain;
 import lombok.Data;
 
 import java.io.Serializable;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
 
@@ -20,14 +22,23 @@ public class JournalismDetailVO implements Serializable {
      */
     private Integer id;
     /**
+     * 新闻文章id
+     */
+    private Integer journalismId;
+    /**
      * 新闻标题
      */
     private String title;
     /**
-     * 新闻发布
+     * 新闻时间
      */
-    @JsonFormat(shape = JsonFormat.Shape.STRING,pattern = "yyyy-MM-dd HH:mm:ss")
-    private Date time;
-    private List<JournalismMain> journalismMainList;
-
+    private LocalDate time;
+    /**
+     * 新闻内容
+     */
+   private String mainBody;
+    /**
+     * 新闻类型
+     */
+    private String label;
 }

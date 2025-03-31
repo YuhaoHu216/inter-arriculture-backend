@@ -5,6 +5,7 @@ import com.interagriculture.common.Constants;
 import com.interagriculture.common.PageResult;
 import com.interagriculture.entity.Journalism;
 import com.interagriculture.entity.JournalismMain;
+import com.interagriculture.entity.dto.JournalismDTO;
 import com.interagriculture.entity.vo.JournalismDetailVO;
 import com.interagriculture.entity.vo.JournalismVO;
 import com.interagriculture.mapper.JournalismMainMapper;
@@ -18,6 +19,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
 import java.util.Date;
@@ -70,7 +72,7 @@ public class JournalismServiceImpl implements JournalismService {
      */
     @Override
     public Journalism insert(Journalism journalism) {
-        this.journalismMapper.insert(journalism);
+//        this.journalismMapper.insert(journalism);
         return journalism;
     }
 
@@ -82,7 +84,7 @@ public class JournalismServiceImpl implements JournalismService {
      */
     @Override
     public Journalism update(Journalism journalism) {
-        this.journalismMapper.update(journalism);
+//        this.journalismMapper.update(journalism);
         return this.queryById(journalism.getId());
     }
 
@@ -92,54 +94,56 @@ public class JournalismServiceImpl implements JournalismService {
      * @param id 主键
      * @return 是否成功
      */
+    @Transactional
     @Override
-    public boolean deleteById(Integer id) {
+    public void deleteById(Integer id) {
+        journalismMainMapper.deleteById(id);
         journalismMapper.deleteById(id);
-        List<JournalismMain> journalismMainList = journalismMainMapper.selectPictureByJournalismId(id);
-        for(JournalismMain journalismMain:journalismMainList){
-                uploadFileUtil.removePicture(Constants.JOURNALISM,journalismMain.getId(),journalismMain.getPicture());
-        }
-        journalismMainMapper.deleteByJournalismId(id);
-        return this.journalismMapper.deleteById(id) > 0;
     }
 
     /**
      * 新增或修改数据
-     * @param journalism
+     * @param journalismDTO
      */
+    @Transactional
     @Override
-    public Integer saveOrUpdate(Journalism journalism) {
-        if(journalism.getId()==null){
-            journalism.setTime(new Date());
-            journalism.setUploader(ThreadLocalUtil.get().getAccount());
+    public void saveOrUpdate(JournalismDTO journalismDTO) {
+        if(journalismDTO.getId() == null){
+            // 新增信息
+            journalismMapper.insert(journalismDTO);
+            // 要返回新增数据的id值来作为主要内容的journalismId
+            Integer journalismId = journalismDTO.getId();
+            JournalismMain journalismMain = new JournalismMain();
+            journalismMain.setMainBody(journalismDTO.getMainBody());
+            journalismMainMapper.insert(journalismMain,journalismId);
         }else {
-            //上传作者不改变
-            journalism.setUploader(journalismMapper.queryById(journalism.getId()).getUploader());
+            // 修改信息
+            journalismMapper.update(journalismDTO);
+            JournalismMain journalismMain = new JournalismMain();
+            journalismMain.setMainBody(journalismDTO.getMainBody());
+            journalismMain.setJournalismId(journalismDTO.getId());
+            journalismMainMapper.update(journalismMain);
         }
-        journalismMapper.insertOrUpdate(journalism);
 
-        return journalism.getId();
+
+
+
     }
 
     @Override
-    public PageResult queryJournalismByPage(Integer pageNum,Integer pageSize) {
-        PageHelper.startPage(pageNum,pageSize);
-        PageHelper.orderBy("time desc");
-        List<JournalismVO> journalisms = journalismMapper.queryAllByPage();
-        long count = journalismMapper.count(new Journalism());
-        return new PageResult(count,journalisms);
+    public List<Journalism> queryJournalismByPage() {
+        List<Journalism> journalismList = journalismMapper.getAllJournalism();
+
+        return  journalismList;
     }
 
     @Override
     public JournalismDetailVO queryDetailJournalismById(Integer id) {
-        Journalism journalism = journalismMapper.queryById(id);
-        PageHelper.orderBy("id asc");
-        List<JournalismMain> journalismMainList = journalismMainMapper.selectByJournalismId(id);
-        JournalismDetailVO journalismDetailVO = new JournalismDetailVO();
-        journalismDetailVO.setId(id);
+        Journalism journalism = queryById(id);
+        JournalismDetailVO journalismDetailVO = journalismMainMapper.getByjournalismId(id);
         journalismDetailVO.setTitle(journalism.getTitle());
         journalismDetailVO.setTime(journalism.getTime());
-        journalismDetailVO.setJournalismMainList(journalismMainList);
+        journalismDetailVO.setLabel(journalism.getLabel());
         return journalismDetailVO;
     }
 }

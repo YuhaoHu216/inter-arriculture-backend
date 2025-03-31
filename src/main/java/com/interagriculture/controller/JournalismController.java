@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
 import javax.validation.constraints.NotNull;
+import java.util.List;
 
 /**
  * (Journalism)表控制层
@@ -36,9 +37,9 @@ public class JournalismController {
      * @return
      */
     @GetMapping("/getJournalism")
-    public Result<PageResult> getJournalism(@NotNull Integer pageNum,@NotNull Integer pageSize){
-        PageResult pageResult = journalismService.queryJournalismByPage(pageNum,pageSize);
-        return Result.ok(pageResult);
+    public Result<List<Journalism>> getJournalism(){
+        List<Journalism> journalismList = journalismService.queryJournalismByPage();
+        return Result.ok(journalismList);
     }
 
     /**

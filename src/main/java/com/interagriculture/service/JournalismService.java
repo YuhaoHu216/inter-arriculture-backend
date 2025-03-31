@@ -2,9 +2,12 @@ package com.interagriculture.service;
 
 import com.interagriculture.common.PageResult;
 import com.interagriculture.entity.Journalism;
+import com.interagriculture.entity.dto.JournalismDTO;
 import com.interagriculture.entity.vo.JournalismDetailVO;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+
+import java.util.List;
 
 /**
  * (Journalism)表服务接口
@@ -53,15 +56,15 @@ public interface JournalismService {
      * @param id 主键
      * @return 是否成功
      */
-    boolean deleteById(Integer id);
+    void deleteById(Integer id);
 
-    Integer saveOrUpdate(Journalism journalism);
+    void saveOrUpdate(JournalismDTO journalismDTO);
 
     /**
      * 无条件查询新闻
      * @return
      */
-    PageResult queryJournalismByPage(Integer pageNum,Integer pageSize);
+    List<Journalism> queryJournalismByPage();
 
 
     /**

@@ -4,6 +4,7 @@ import com.interagriculture.annotation.AdminVerify;
 import com.interagriculture.common.Result;
 import com.interagriculture.entity.Journalism;
 import com.interagriculture.entity.JournalismMain;
+import com.interagriculture.entity.dto.JournalismDTO;
 import com.interagriculture.service.JournalismMainService;
 import com.interagriculture.service.JournalismService;
 import org.springframework.web.bind.annotation.*;
@@ -28,49 +29,27 @@ public class AdminJournalismController {
     @Resource
     private JournalismMainService journalismMainService;
 
+    /**
+     * 新增或修改新闻
+     * @param journalismDTO
+     * @return
+     */
     @PostMapping("/saveOrUpdate")
-    @AdminVerify
-    public Result saveOrUpdate(@RequestBody Journalism journalism){
-        Integer journalismId = journalismService.saveOrUpdate(journalism);
-        HashMap<String, Integer> map = new HashMap<>();
-        map.put("journalismId",journalismId);
-        return Result.ok(map);
+//    @AdminVerify
+    public Result saveOrUpdate(@RequestBody JournalismDTO journalismDTO){
+        journalismService.saveOrUpdate(journalismDTO);
+        return Result.ok();
     }
 
-    @PostMapping("/delete")
-    @AdminVerify
+    /**
+     * 删除新闻
+     * @param id
+     * @return
+     */
+    @DeleteMapping("/delete")
+//    @AdminVerify
     public Result delete(@RequestParam Integer id){
-        boolean deleteRes = journalismService.deleteById(id);
+       journalismService.deleteById(id);
         return Result.ok();
     }
-
-    @PostMapping("/saveOrUpdateMain")
-    @AdminVerify
-    public Result saveOrUpdateMain(@NotNull Integer journalismId,
-                                   Integer id,
-                                   String mainBody,
-                                   @RequestPart(required = false) MultipartFile picture){
-        JournalismMain journalismMain = new JournalismMain();
-        journalismMain.setJournalismId(journalismId);
-        journalismMain.setMainBody(mainBody);
-        journalismMain.setId(id);
-        journalismMainService.saveOrUpdateMain(journalismMain,picture);
-        return Result.ok();
-
-    }
-
-
-
-
-
-    public static void main(String[] args) {
-        //测试时间格式化
-        LocalDateTime now = LocalDateTime.now();
-        System.out.println(now);
-        DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
-        System.out.println(now.format(dateTimeFormatter));
-
-        //2024-11-05 16:02:05
-    }
-
 }

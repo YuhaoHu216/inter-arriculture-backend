@@ -11,8 +11,7 @@
 
     <!--查询单个-->
     <select id="queryById" resultMap="JournalismMainMap">
-        select
-idjournalism_idmain_bodypicture
+        select *
         from journalism_main
         where id = #{id}
     </select>
@@ -60,16 +59,17 @@ idjournalism_idmain_bodypicture
     </select>
 
     <!--新增所有列-->
-    <insert id="insert" keyProperty="id" useGeneratedKeys="true">
-        insert into journalism_main(journalism_idmain_bodypicture)
-        values (#{journalismId}#{mainBody}#{picture})
+    <insert id="insert">
+        insert into journalism_main(journalism_id, main_body)
+        values
+        (#{journalismId},#{journalismMain.mainBody})
     </insert>
 
     <insert id="insertBatch" keyProperty="id" useGeneratedKeys="true">
-        insert into journalism_main(journalism_idmain_bodypicture)
+        insert into journalism_main(journalism_id,main_bodypicture)
         values
         <foreach collection="entities" item="entity" separator=",">
-        (#{entity.journalismId}#{entity.mainBody}#{entity.picture})
+        (#{entity.journalismId},#{entity.mainBody})
         </foreach>
     </insert>
 
@@ -104,26 +104,20 @@ journalism_id = values(journalism_id)main_body = values(main_body)picture = valu
             </trim>
     </insert>
 
-    <!--通过主键修改数据-->
+    <!--通过journalismId修改数据-->
     <update id="update">
         update journalism_main
         <set>
-            <if test="journalismId != null">
-                journalism_id = #{journalismId},
-            </if>
             <if test="mainBody != null and mainBody != ''">
                 main_body = #{mainBody},
             </if>
-            <if test="picture != null and picture != ''">
-                picture = #{picture},
-            </if>
         </set>
-        where id = #{id}
+        where journalism_id = #{journalismId}
     </update>
 
     <!--通过主键删除-->
     <delete id="deleteById">
-        delete from journalism_main where id = #{id}
+        delete from journalism_main where journalism_id = #{id}
     </delete>
 
 </mapper>

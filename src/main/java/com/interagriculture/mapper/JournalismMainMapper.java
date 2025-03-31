@@ -1,7 +1,10 @@
 package com.interagriculture.mapper;
 
 import com.interagriculture.entity.JournalismMain;
+import com.interagriculture.entity.dto.JournalismDTO;
+import com.interagriculture.entity.vo.JournalismDetailVO;
 import org.apache.ibatis.annotations.Delete;
+import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
 import org.springframework.data.domain.Pageable;
@@ -44,9 +47,8 @@ public interface JournalismMainMapper {
      * 新增数据
      *
      * @param journalismMain 实例对象
-     * @return 影响行数
      */
-    int insert(JournalismMain journalismMain);
+    void insert(JournalismMain journalismMain,Integer journalismId);
 
     /**
      * 批量新增数据（MyBatis原生foreach方法）
@@ -71,7 +73,7 @@ public interface JournalismMainMapper {
      * @param journalismMain 实例对象
      * @return 影响行数
      */
-    int update(JournalismMain journalismMain);
+    void update(JournalismMain journalismMain);
 
     /**
      * 通过主键删除数据
@@ -91,5 +93,16 @@ public interface JournalismMainMapper {
 
     @Select("select * from journalism_main where journalism_id=#{journalismId}")
     List<JournalismMain> selectPictureByJournalismId(Integer journalismId);
+
+    @Select("select * from journalism_main where journalism_id = #{id}")
+    JournalismDetailVO getByjournalismId(Integer id);
+
+    /**
+     * 插入一条mainBody
+     * @param journalismDTO
+     * @param journalismId
+     */
+//    @Insert("insert into journalism_main(journalism_id, main_body) values (#{journalismId},#{mainBody})")
+//    void insert(JournalismDTO journalismDTO, Integer journalismId);
 }
 

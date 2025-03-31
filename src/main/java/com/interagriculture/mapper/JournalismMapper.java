@@ -1,6 +1,7 @@
 package com.interagriculture.mapper;
 
 import com.interagriculture.entity.Journalism;
+import com.interagriculture.entity.dto.JournalismDTO;
 import com.interagriculture.entity.vo.JournalismVO;
 import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
@@ -43,10 +44,10 @@ public interface JournalismMapper {
     /**
      * 新增数据
      *
-     * @param journalism 实例对象
+     * @param journalismDTO 实例对象
      * @return 影响行数
      */
-    int insert(Journalism journalism);
+    int insert(JournalismDTO journalismDTO);
 
     /**
      * 批量新增数据（MyBatis原生foreach方法）
@@ -68,10 +69,10 @@ public interface JournalismMapper {
     /**
      * 修改数据
      *
-     * @param journalism 实例对象
+     * @param journalismDTO 实例对象
      * @return 影响行数
      */
-    int update(Journalism journalism);
+    int update(JournalismDTO journalismDTO);
 
     /**
      * 通过主键删除数据
@@ -83,7 +84,11 @@ public interface JournalismMapper {
 
     void insertOrUpdate(Journalism journalism);
 
-    List<JournalismVO> queryAllByPage();
-
+    /**
+     * 获取所有的新闻信息
+     * @return
+     */
+    @Select("select * from journalism")
+    List<Journalism> getAllJournalism();
 }
 

@@ -60,7 +60,7 @@ public class JournalismMainServiceImpl implements JournalismMainService {
      */
     @Override
     public JournalismMain insert(JournalismMain journalismMain) {
-        this.journalismMainMapper.insert(journalismMain);
+//        this.journalismMainMapper.insert(journalismMain);
         return journalismMain;
     }
 

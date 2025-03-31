@@ -1,5 +1,7 @@
 package com.interagriculture.entity;
 
+import lombok.Data;
+
 import java.io.Serializable;
 
 /**
@@ -8,6 +10,7 @@ import java.io.Serializable;
  * @author makejava
  * @since 2024-11-14 16:21:58
  */
+@Data
 public class JournalismMain implements Serializable {
     private static final long serialVersionUID = 683678018231497078L;
 /**
@@ -27,38 +30,6 @@ public class JournalismMain implements Serializable {
      */
     private String picture;
 
-
-    public Integer getId() {
-        return id;
-    }
-
-    public void setId(Integer id) {
-        this.id = id;
-    }
-
-    public Integer getJournalismId() {
-        return journalismId;
-    }
-
-    public void setJournalismId(Integer journalismId) {
-        this.journalismId = journalismId;
-    }
-
-    public String getMainBody() {
-        return mainBody;
-    }
-
-    public void setMainBody(String mainBody) {
-        this.mainBody = mainBody;
-    }
-
-    public String getPicture() {
-        return picture;
-    }
-
-    public void setPicture(String picture) {
-        this.picture = picture;
-    }
 
 }
 
