@@ -4,8 +4,8 @@
 
     <resultMap type="com.interagriculture.entity.StudioInfo" id="StudioInfoMap">
         <result property="id" column="id" jdbcType="INTEGER"/>
-        <result property="briefIntroduction" column="brief_introduction" jdbcType="VARCHAR"/>
-        <result property="picture" column="picture" jdbcType="VARCHAR"/>
+        <result property="briefIntroduction" column="type" jdbcType="VARCHAR"/>
+        <result property="picture" column="content" jdbcType="VARCHAR"/>
         <result property="address" column="address" jdbcType="VARCHAR"/>
     </resultMap>
 
