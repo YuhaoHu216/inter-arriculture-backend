@@ -1,5 +1,6 @@
 package com.interagriculture.controller;
 
+import com.interagriculture.annotation.AdminVerify;
 import com.interagriculture.common.Result;
 import com.interagriculture.entity.Carousel;
 import com.interagriculture.mapper.CarouselMapper;
@@ -35,6 +36,7 @@ public class CarouselController {
     /**
      * 修改轮播图
      */
+    @AdminVerify
     @PostMapping("/update")
     public Result updateImage(@RequestBody(required = false) Carousel carousel){
         log.info("修改轮播图,id:{}",carousel);

@@ -29,7 +29,7 @@ public class AdminUserInfoController {
       * 添加或更新成员信息
       */
      @PostMapping("/saveOrUpdateInfo")
-//     @AdminVerify
+     @AdminVerify
      public Result saveOrUpdateInfo(@RequestBody UserInfo userInfo) {
           log.info("修改或新增成员:{}",userInfo);
           userInfoService.saveOrUpdateInfo(userInfo);
@@ -43,7 +43,7 @@ public class AdminUserInfoController {
      }
 
      @DeleteMapping("/delete")
-//     @AdminVerify
+     @AdminVerify
      public Result deleteById(@RequestParam @NotNull Integer id){
           userInfoService.deleteById(id);
           return Result.ok("删除成功");

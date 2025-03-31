@@ -26,7 +26,7 @@ public class AdminTeacherController {
      * @return
      */
     @PostMapping("/saveOrUpdateInfo")
-//    @AdminVerify
+    @AdminVerify
     public Result saveOrUpdateInfo(@RequestBody TeacherInfo teacherInfo) {
         teacherInfoService.saveOrUpdateInfo(teacherInfo);
         return Result.ok();
@@ -37,8 +37,8 @@ public class AdminTeacherController {
      * @param teacherId
      * @return
      */
-    @PostMapping("/delete")
-//    @AdminVerify
+    @DeleteMapping("/delete")
+    @AdminVerify
     public Result deleteById(@RequestParam @NotNull Integer teacherId) {
         teacherInfoService.deleteById(teacherId);
         return Result.ok();
