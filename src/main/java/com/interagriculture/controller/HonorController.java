@@ -1,5 +1,6 @@
 package com.interagriculture.controller;
 
+import com.interagriculture.annotation.AdminVerify;
 import com.interagriculture.common.PageResult;
 import com.interagriculture.common.Result;
 import com.interagriculture.entity.Honor;
@@ -39,6 +40,7 @@ public class HonorController {
     /**
      *  荣誉的增与改
      */
+    @AdminVerify
     @PostMapping("/saveOrUpdateInfo")
     public Result saveOrUpdateInfo(@RequestBody Honor honor){
         log.info("荣誉的增改,{}",honor);
@@ -49,6 +51,7 @@ public class HonorController {
     /**
      * 荣誉的删除
      */
+    @AdminVerify
     @DeleteMapping("/{id}")
     public Result delete(@PathVariable Integer id){
         log.info("删除荣誉项,id:{}",id);

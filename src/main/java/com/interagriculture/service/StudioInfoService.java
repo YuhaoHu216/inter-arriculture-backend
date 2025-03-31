@@ -65,7 +65,6 @@ public interface StudioInfoService {
     /**
      * 更新实验室信息
      * @param studioInfo
-     * @param picture
      */
     void saveOrUpdateInfo(StudioInfo studioInfo);
 }

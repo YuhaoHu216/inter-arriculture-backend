@@ -1,6 +1,7 @@
 package com.interagriculture.controller;
 
 
+import com.interagriculture.annotation.AdminVerify;
 import com.interagriculture.common.Result;
 import com.interagriculture.utils.AliOSSUtils;
 import lombok.extern.slf4j.Slf4j;
@@ -33,6 +34,7 @@ public class UploadController {
     @Autowired
     private AliOSSUtils aliOSSUtils;
 
+    @AdminVerify
     @PostMapping("upload")
     public Result upload(MultipartFile image) throws Exception{
         log.info("文件上传，文件名:{}",image.getOriginalFilename());

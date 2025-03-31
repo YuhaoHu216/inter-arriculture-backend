@@ -22,13 +22,14 @@ public class AdminStudioInfoController {
     private StudioInfoService studioInfoService;
 
     @PostMapping("/saveOrUpdate")
-//    @AdminVerify
+    @AdminVerify
     public Result saveOrUpdate(@RequestBody StudioInfo studioInfo){
         studioInfoService.saveOrUpdateInfo(studioInfo);
         return Result.ok();
     }
 
     @DeleteMapping("/delete/{id}")
+    @AdminVerify
     public Result deleteById(@PathVariable Integer id){
         studioInfoService.deleteById(id);
         return Result.ok();
