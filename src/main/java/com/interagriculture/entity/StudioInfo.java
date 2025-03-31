@@ -1,5 +1,7 @@
 package com.interagriculture.entity;
 
+import lombok.Data;
+
 import java.io.Serializable;
 
 /**
@@ -8,6 +10,7 @@ import java.io.Serializable;
  * @author makejava
  * @since 2024-10-24 19:13:18
  */
+@Data
 public class StudioInfo implements Serializable {
     private static final long serialVersionUID = -85464252850513180L;
 /**
@@ -15,48 +18,19 @@ public class StudioInfo implements Serializable {
      */
     private Integer id;
 /**
-     * 简介
+     * 简介类型
      */
-    private String briefIntroduction;
-/**
-     * 地图，图片
+    private String type;
+    /**
+     * 内容
      */
-    private String picture;
+    private String content;
+    /**
+     * 备注
+     */
+    private String remark;
 
-    private String address;
 
-
-    public Integer getId() {
-        return id;
-    }
-
-    public void setId(Integer id) {
-        this.id = id;
-    }
-
-    public String getBriefIntroduction() {
-        return briefIntroduction;
-    }
-
-    public void setBriefIntroduction(String briefIntroduction) {
-        this.briefIntroduction = briefIntroduction;
-    }
-
-    public String getPicture() {
-        return picture;
-    }
-
-    public void setPicture(String picture) {
-        this.picture = picture;
-    }
-
-    public String getAddress() {
-        return address;
-    }
-
-    public void setAddress(String address) {
-        this.address = address;
-    }
 
 }
 

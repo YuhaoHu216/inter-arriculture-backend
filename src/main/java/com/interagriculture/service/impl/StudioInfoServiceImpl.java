@@ -12,6 +12,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.annotation.Resource;
+import java.util.List;
 
 /**
  * (StudioInfo)表服务实现类
@@ -90,15 +91,14 @@ public class StudioInfoServiceImpl implements StudioInfoService {
      * @return
      */
     @Override
-    public StudioInfo findEssInfo() {
-        StudioInfo studioInfo = studioInfoMapper.selectEssInfo();
-        return studioInfo;
+    public List<StudioInfo> findEssInfo() {
+        List<StudioInfo> studioInfoList = studioInfoMapper.selectEssInfo();
+        return studioInfoList;
     }
 
     @Override
     public void saveOrUpdateInfo(StudioInfo studioInfo, MultipartFile picture) {
         String searchPath = uploadFileUtil.uploadUserFile(Constants.MAP, studioInfo.getId(), picture);
-        studioInfo.setPicture(searchPath);
         studioInfoMapper.insertOrUpdate(studioInfo);
     }
 }

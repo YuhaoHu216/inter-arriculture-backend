@@ -10,6 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
+import java.util.List;
 
 /**
  * (StudioInfo)表控制层
@@ -32,10 +33,9 @@ public class StudioInfoController {
      * @return
      */
     @GetMapping("/getEssInfo")
-    public Result<StudioInfo> getEssInfo(){
-        StudioInfo studioInfo = studioInfoService.findEssInfo();
-        studioInfo.setId(null);
-        return Result.ok(studioInfo);
+    public Result<List<StudioInfo>> getEssInfo(){
+        List<StudioInfo> studioInfoList = studioInfoService.findEssInfo();
+        return Result.ok(studioInfoList);
     }
 
 }

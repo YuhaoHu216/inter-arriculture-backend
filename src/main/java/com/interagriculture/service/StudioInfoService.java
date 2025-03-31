@@ -5,6 +5,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.util.List;
+
 /**
  * (StudioInfo)表服务接口
  *
@@ -58,7 +60,7 @@ public interface StudioInfoService {
      * 查询实验室基本信息
      * @return
      */
-    StudioInfo findEssInfo();
+    List<StudioInfo> findEssInfo();
 
     /**
      * 更新实验室信息

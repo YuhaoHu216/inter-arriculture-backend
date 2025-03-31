@@ -33,8 +33,6 @@ public class AdminStudioInfoController {
             @RequestPart(required = false) MultipartFile picture){
         StudioInfo studioInfo = new StudioInfo();
         studioInfo.setId(id);
-        studioInfo.setAddress(address);
-        studioInfo.setBriefIntroduction(briefIntroduction);
         studioInfoService.saveOrUpdateInfo(studioInfo,picture);
         return Result.ok();
     }
