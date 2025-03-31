@@ -27,7 +27,7 @@ public class AdminAchievementController {
      * @return
      */
     @PostMapping("/saveOrUpdateInfo")
-//    @AdminVerify
+    @AdminVerify
     public Result saveOrUpdateInfo(@RequestBody Achievement achievement) {
         achievementService.saveOrUpdateInfo(achievement);
         return Result.ok();
@@ -51,7 +51,7 @@ public class AdminAchievementController {
      * @return
      */
     @DeleteMapping("/delete")
-//    @AdminVerify
+    @AdminVerify
     public Result deleteById(@RequestParam @NotNull Integer id) {
         boolean deleteRes = achievementService.deleteById(id);
         if(!deleteRes){

@@ -20,6 +20,8 @@ public class AdminProjectController {
 
     @Resource
     private ProjectService projectService;
+
+    @AdminVerify
     @PostMapping("/saveOrUpdate")
     public Result saveOrUpdate(@RequestBody Project project){
         projectService.saveOrUpdate(project);
@@ -32,14 +34,14 @@ public class AdminProjectController {
      * @return
      */
     @GetMapping("/{projectId}")
-//    @AdminVerify
+    @AdminVerify
     public Result<Project> getById(@PathVariable @NotNull Integer projectId){
         Project project = projectService.queryById(projectId);
         return Result.ok(project);
     }
 
     @DeleteMapping("/delete")
-//    @AdminVerify
+    @AdminVerify
     public Result deleteById(@RequestParam @NotNull Integer projectId){
         projectService.deleteById(projectId);
         return Result.ok();
