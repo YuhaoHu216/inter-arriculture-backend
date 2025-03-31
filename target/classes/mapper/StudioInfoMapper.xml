@@ -4,15 +4,11 @@
 
     <resultMap type="com.interagriculture.entity.StudioInfo" id="StudioInfoMap">
         <result property="id" column="id" jdbcType="INTEGER"/>
-        <result property="briefIntroduction" column="type" jdbcType="VARCHAR"/>
-        <result property="picture" column="content" jdbcType="VARCHAR"/>
-        <result property="address" column="address" jdbcType="VARCHAR"/>
     </resultMap>
 
     <!--查询单个-->
     <select id="queryById" resultMap="StudioInfoMap">
-        select
-idbrief_introductionpictureaddress
+        select *
         from studio_info
         where id = #{id}
     </select>
@@ -59,10 +55,10 @@ idbrief_introductionpictureaddress
         </where>
     </select>
 
-    <!--新增所有列-->
+    <!--新增一行数据-->
     <insert id="insert" keyProperty="id" useGeneratedKeys="true">
-        insert into studio_info(brief_introductionpictureaddress)
-        values (#{briefIntroduction}#{picture}#{address})
+        insert into studio_info(type,content,remark) values
+                                (#{type},#{content},#{remark})
     </insert>
 
     <insert id="insertBatch" keyProperty="id" useGeneratedKeys="true">
@@ -108,14 +104,14 @@ brief_introduction = values(brief_introduction)picture = values(picture)address 
     <update id="update">
         update studio_info
         <set>
-            <if test="briefIntroduction != null and briefIntroduction != ''">
-                brief_introduction = #{briefIntroduction},
+            <if test="type != null and type != ''">
+                type = #{type},
             </if>
-            <if test="picture != null and picture != ''">
-                picture = #{picture},
+            <if test="content != null and content != ''">
+                content = #{content},
             </if>
-            <if test="address != null and address != ''">
-                address = #{address},
+            <if test="remark != null and remark != ''">
+                remark = #{remark},
             </if>
         </set>
         where id = #{id}

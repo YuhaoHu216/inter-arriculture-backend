@@ -54,7 +54,7 @@ public interface StudioInfoService {
      * @param id 主键
      * @return 是否成功
      */
-    boolean deleteById(Integer id);
+    void deleteById(Integer id);
 
     /**
      * 查询实验室基本信息
@@ -67,5 +67,5 @@ public interface StudioInfoService {
      * @param studioInfo
      * @param picture
      */
-    void saveOrUpdateInfo(StudioInfo studioInfo, MultipartFile picture);
+    void saveOrUpdateInfo(StudioInfo studioInfo);
 }

@@ -82,8 +82,8 @@ public class StudioInfoServiceImpl implements StudioInfoService {
      * @return 是否成功
      */
     @Override
-    public boolean deleteById(Integer id) {
-        return this.studioInfoMapper.deleteById(id) > 0;
+    public void deleteById(Integer id) {
+        studioInfoMapper.deleteById(id);
     }
 
     /**
@@ -97,8 +97,14 @@ public class StudioInfoServiceImpl implements StudioInfoService {
     }
 
     @Override
-    public void saveOrUpdateInfo(StudioInfo studioInfo, MultipartFile picture) {
-        String searchPath = uploadFileUtil.uploadUserFile(Constants.MAP, studioInfo.getId(), picture);
-        studioInfoMapper.insertOrUpdate(studioInfo);
+    public void saveOrUpdateInfo(StudioInfo studioInfo) {
+        if(studioInfo.getId() == null){
+            // 新增操作
+            studioInfoMapper.insert(studioInfo);
+        }else{
+            // 修改操作
+            studioInfoMapper.update(studioInfo);
+        }
+
     }
 }
