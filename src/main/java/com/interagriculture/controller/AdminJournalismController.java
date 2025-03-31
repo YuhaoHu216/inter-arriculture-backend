@@ -35,7 +35,7 @@ public class AdminJournalismController {
      * @return
      */
     @PostMapping("/saveOrUpdate")
-//    @AdminVerify
+    @AdminVerify
     public Result saveOrUpdate(@RequestBody JournalismDTO journalismDTO){
         journalismService.saveOrUpdate(journalismDTO);
         return Result.ok();
@@ -47,7 +47,7 @@ public class AdminJournalismController {
      * @return
      */
     @DeleteMapping("/delete")
-//    @AdminVerify
+    @AdminVerify
     public Result delete(@RequestParam Integer id){
        journalismService.deleteById(id);
         return Result.ok();
